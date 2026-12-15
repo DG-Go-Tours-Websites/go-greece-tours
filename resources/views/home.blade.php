@@ -112,7 +112,7 @@
                             <div class="gg-way-head">
                                 <h3>{{ $name }}</h3>
                                 <div class="gg-way-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="1.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4M7 13h2M11 13h2M15 13h2M7 16.5h2M11 16.5h2"/></svg>Custom Built Itinerary</div>
-                                <div class="gg-way-stars"><img src="{{ $img('stars') }}" alt="5 stars" width="83" height="14" loading="lazy"><a href="{{ route('testimonials') }}">Read reviews</a></div>
+                                <div class="gg-way-stars"><img src="{{ $img('stars') }}" alt="5 stars" width="83" height="14" loading="lazy"><a href="{{ route('testimonials') }}">{{ ['self-drive' => 24, 'chauffeur-driven' => 28, 'coach-tours' => 25][$slug] }} reviews</a></div>
                                 <hr>
                             </div>
                             <p>{{ $text }}</p>

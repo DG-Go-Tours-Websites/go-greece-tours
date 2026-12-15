@@ -16,7 +16,7 @@ class CoachTrips
         'self-drive' => [
             'mainland-to-island-peloponnese-to-paros-adventures' => ['Ancient Mainland Greece and Paros: A 10-Day Cultural Escape', 0],
             'cyclades-santorini-amorgos-paros' => ['Three Cycladic Islands: Santorini, Amorgos and Paros Uncovered', 0],
-            'discover-epirus-a-scenic-drive-journey' => ['DISCOVER EPIRUS: A SCENIC-DRIVE JOURNEY', 0],
+            'discover-epirus-a-scenic-drive-journey' => ['Discover Epirus: A Scenic-Drive Journey', 0],
             'peloponnese-coastal-escape-drive' => ['Peloponnese Coastlines and Historic Towns: A 12-Day Road Trip', 0],
             'the-ultimate-crete-drive-experience' => ['Crete by Car: A 10-Day Island Discovery', 0],
             'historic-greece-road-adventure' => ['Ancient Greece by Road: A 10-Day Cultural Journey', 0],
@@ -34,8 +34,8 @@ class CoachTrips
             'essence-of-the-greek-islands' => ['Aegean Island Discovery: Greece’s Coastal Highlights', 0],
             'greeces-ancient-treasures-athens-meteora-and-the-peloponnese' => ['Greece’s Ancient Treasures: Athens, Meteora and the Peloponnese', 0],
             'curated-greece-heritage-coasts' => ['Curated Greece: Heritage, Coastines & Islands', 0],
-            'timeless-italy-and-greece' => ['TIMELESS ITALY AND GREECE', 0],
-            'greek-heritage-corfu-island-escape' => ['GREEK HERITAGE & CORFU ISLAND ESCAPE', 0],
+            'timeless-italy-and-greece' => ['Timeless Italy and Greece', 0],
+            'greek-heritage-corfu-island-escape' => ['Greek Heritage & Corfu Island Escape', 0],
         ],
     ];
 

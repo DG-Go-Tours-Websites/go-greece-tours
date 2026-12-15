@@ -43,3 +43,4 @@ Nothing below was invented as fact. Each item is copied from gogreecetours.com o
 - Stats band and hero figures (120+ locations, 89 private tours, 15 guides, 182+ reviews, 214/149/12/7) and the "4.9, 207+ reviews" badge are copied from the source: confirm they are true for Go Greece Tours.
 - The expired "Summer 2026, reserve by May 15th" deadline was dropped from Special Offers; "Save up to $1,000" is kept.
 - Body text uses the system sans-serif, as the source renders it (Inter is declared there but never loaded).
+- Home "Three Ways To Travel" cards show review counts copied from the source (Self Drive 24, Chauffeur Driven 28, Coach Tours 25; hard-coded in `home.blade.php`): confirm they are real for Go Greece Tours.

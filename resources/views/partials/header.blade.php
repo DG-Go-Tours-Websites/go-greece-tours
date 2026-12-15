@@ -1,7 +1,7 @@
 @php
     // Header copied from gogreecetours.com (2026-11-30): transparent top bar (email, phone, "Get $1,000 off", Start Your Adventure)
     // + logo and menu (Home, Self Drive, Chauffeur Driven, Coach Tours, FAQS, About Us, Contact Us) with pale-blue mega menus of photo cards.
-    $m = fn (string $stem) => \App\Models\Media::byStem($stem)?->path;
+    $m = fn (string $stem) => asset("images/home/mega-".str_replace(["ggt-mega-", "self-drive"], ["", "self"], $stem).".webp");
     $menus = [
         'self' => ['Self Drive', route('tours.show', 'self-drive'), [
             ['DRIVE YOUR GREEK ADVENTURE', route('tours.show', 'self-drive'), 'ggt-mega-self-drive', 'Experience Greece’s stunning landscapes and ancient culture at your own pace with our expertly crafted self-drive itineraries.'],
@@ -44,7 +44,8 @@
         :class="{ 'is-scrolled': scrolled || mobile, 'is-open': menu }">
     <div class="gg-header-in">
         <a href="{{ route('home') }}" class="gg-logo" aria-label="{{ $site['brand_name'] }}">
-            <img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="80" height="79">
+            <img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="80" height="79"@if(! $logo) class="gg-logo-w"@endif>
+            @if(! $logo)<img src="{{ asset('images/home/logo.webp') }}" alt="" width="56" height="55" class="gg-logo-col" aria-hidden="true">@endif
         </a>
 
         <nav class="gg-nav" aria-label="Main">
@@ -58,7 +59,7 @@
                             @php [$card] = $cards; $trips = $boxes[$key][1]; @endphp
                             <div class="gg-mega-in gg-mega-trip">
                                 <a href="{{ $card[1] }}" class="gg-mega-card" @click="menu = null">
-                                    @if($p = $m($card[2]))<x-picture :path="$p" alt="" sizes="341px"/>@endif
+                                    @if($p = $m($card[2]))<img src="{{ $p }}" alt="" width="341" height="200" loading="lazy" decoding="async">@endif
                                     <h3>{{ $card[0] }}</h3><p>{{ $card[3] }}</p>
                                 </a>
                                 <div class="gg-mega-list">
@@ -71,7 +72,7 @@
                             <div class="gg-mega-in gg-mega-about">
                                 @foreach($cards as [$title, $url, $stem, $text])
                                     <a href="{{ $url }}" @click="menu = null">
-                                        @if($p = $m($stem))<x-picture :path="$p" alt="" sizes="268px"/>@endif
+                                        @if($p = $m($stem))<img src="{{ $p }}" alt="" width="268" height="150" loading="lazy" decoding="async">@endif
                                         <h3>{{ $title }}</h3><p>{{ $text }}</p>
                                     </a>
                                 @endforeach
@@ -120,7 +121,7 @@
                             <div class="grid grid-cols-2 gap-2">
                                 @foreach($cards as [$title, $url, $stem, $text])
                                     <a href="{{ $url }}" class="group relative block h-28 overflow-hidden rounded-lg bg-brand-sky {{ $loop->last && $loop->count % 2 ? 'col-span-2' : '' }}" @click="mobile = false">
-                                        @if($p = $m($stem))<x-picture :path="$p" alt="" sizes="(min-width: 640px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"/>@endif
+                                        @if($p = $m($stem))<img src="{{ $p }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105">@endif
                                         <span class="absolute inset-0 bg-gradient-to-t from-[#02213d]/85 via-[#02213d]/25 to-transparent"></span>
                                         <span class="absolute inset-x-3 bottom-2.5 text-[0.85rem] font-bold leading-tight text-white">{{ $title }}</span>
                                     </a>

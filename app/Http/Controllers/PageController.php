@@ -40,7 +40,22 @@ class PageController extends Controller
         // gogreecetours.com/about-us shows these three; if they are switched off, the usual general reviews show
         $cards = Testimonial::active()->whereIn('name', ['Olivia Davis', 'Michael Reynolds', 'Jessica Wilson'])->get();
 
-        return $this->render('about', 'pages.about', 'about', $cards->isNotEmpty() ? ['testimonials' => $cards] : []);
+        return $this->render('about', 'pages.about', 'about', ['testimonials' => Testimonial::forPage(), 'posts' => \App\Models\Post::published()->take(6)->get()]);
+    }
+
+    /** Why Us: hero, "The Difference Is In The Details", five steps (copied from gogreecetours.com/why-us). SEO text from Admin > Pages (why-us) when present. */
+    public function whyUs()
+    {
+        $page = Page::where('slug', 'why-us')->first();
+        $title = $page?->seo_title ?: 'Why Us';
+
+        return view('pages.why-us', [
+            'testimonials' => Testimonial::forPage(), 'posts' => \App\Models\Post::published()->take(6)->get(),
+            'seo' => Seo::make($title, $page?->meta_description ?: 'Stress-free travel, tailored itineraries and expert support designed to make your Greek vacation truly unforgettable.', [
+                'image' => $page?->og_image, 'noindex' => (bool) $page?->noindex,
+                'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Why Us', 'url' => route('why-us')]],
+            ]),
+        ]);
     }
 
     /** Meet Our Team: consultant cards from Admin > Team, intro text from Admin > Pages. */
@@ -62,7 +77,7 @@ class PageController extends Controller
         $faqs = Faq::home()->get();
 
         return view('pages.faqs', [
-            'faqs' => $faqs,
+            'faqs' => $faqs, 'testimonials' => Testimonial::forPage(), 'posts' => \App\Models\Post::published()->take(6)->get(),
             'seo' => Seo::make('Frequently Asked Questions', 'Answers about our self drive, chauffeur driven and coach tours of Greece, quotes and planning.', [
                 'canonical' => route('faqs'), 'schema' => [Seo::faqSchema($faqs)],
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'FAQs', 'url' => route('faqs')]],
@@ -70,7 +85,10 @@ class PageController extends Controller
         ]);
     }
 
-    public function contact() { return $this->render('contact', 'pages.contact', 'contact'); }
+    public function contact()
+    {
+        return $this->render('contact', 'pages.contact', 'contact', ['testimonials' => Testimonial::forPage(), 'posts' => \App\Models\Post::published()->take(6)->get()]);
+    }
 
     public function terms() { return $this->render('terms', 'pages.legal', 'terms'); }
 
@@ -130,7 +148,7 @@ class PageController extends Controller
         $faqs = collect($sections)->where('type', 'faq')->flatMap(fn ($s) => $s['items'] ?? [])->map(fn ($f) => (object) ['question' => $f[0], 'answer' => $f[1]]);
 
         return view('landing.show', [
-            'page' => $page, 'sections' => $sections, 'testimonials' => Testimonial::forPage(),
+            'page' => $page, 'sections' => $sections, 'testimonials' => Testimonial::forPage(), 'posts' => \App\Models\Post::published()->take(6)->get(),
             'packagesBySlug' => Package::published()->whereIn('slug', $slugs)->with(['tourType', 'images'])->get()->keyBy('slug'),
             'seo' => Seo::make($page->seo_title ?: $page->title, $page->meta_description, [
                 'image' => $page->og_image ?: (collect($sections)->firstWhere('type', 'hero')['image'] ?? null),

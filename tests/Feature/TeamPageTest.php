@@ -18,9 +18,8 @@ class TeamPageTest extends TestCase
         TeamMember::create(['name' => 'Hidden Person', 'sort' => 2, 'is_active' => false]);
 
         $this->get('/meet-our-team')->assertOk()
-            ->assertSee('Travel Agents')->assertSee('Always near you')->assertSee('Alex Example')->assertSee('Trip planner')->assertSee('Close profile')->assertSee('Plans routes.')
-            ->assertSee('sm:text-3xl">Alex Example-Fullname</h3>', false)->assertDontSee('<h2>Alex Example-Fullname</h2>', false)->assertSee('Every route, planned with care.')
-            ->assertDontSee('Hidden Person');
+            ->assertSee('Meet Our Team')->assertSee('Meet the passionate travel experts')->assertSee('Alex Example')->assertSee('Plans routes.')->assertSee('See More')
+            ->assertSee('Every route, planned with care.')->assertDontSee('Hidden Person');
     }
 
     public function test_admin_can_manage_team_members(): void

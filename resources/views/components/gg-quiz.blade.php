@@ -1,3 +1,4 @@
+@props(['plain' => false])
 {{-- Home hero survey as on gogreecetours.com: white rounded card, "Excellent / verified reviews" line, serif question, bordered tiles,
      three feature chips. Same Alpine logic (heroQuiz) and the same <x-enquiry-form> as <x-hero-survey>, so every answer still posts to POST /enquiry. --}}
 @php
@@ -5,9 +6,9 @@
     $site = $site ?? [];
     $rating = $site['google_reviews_count'] ?? '207+';
 @endphp
-<section id="quote" aria-labelledby="quiz-title" class="gg-quiz scroll-mt-28" x-data="heroQuiz(@js($steps))" x-ref="card">
+<section id="quote" aria-labelledby="quiz-title" class="gg-quiz scroll-mt-28 {{ $plain ? 'is-plain' : '' }}" x-data="heroQuiz(@js($steps))" x-ref="card">
     <h2 id="quiz-title" class="sr-only">Find your Greece vacation: quick survey</h2>
-    <p class="gg-quiz-head"><b>&#9733; Excellent</b>182+ verified reviews</p>
+    @if(! $plain)<p class="gg-quiz-head"><b>&#9733; Excellent</b>182+ verified reviews</p>@endif
     <div class="gg-quiz-body">
         <noscript>
             <p class="text-center text-sm font-bold">Tell us about your trip and we will send a quote.</p>
@@ -64,9 +65,9 @@
             </template>
         </div>
     </div>
-    <ul class="gg-quiz-chips">
+    @if(! $plain)<ul class="gg-quiz-chips">
         <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Greece Locations</li>
         <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 2 2v4h-2v2h-3v-2H8v2H5v-2H3v-4a2 2 0 0 1 2-2zm2.2 0h9.6l-1-3H8.2zM6.5 15a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4zm11 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"/></svg>Private Tours</li>
         <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c0-4 3.6-6 8-6s8 2 8 6v1H4z"/></svg>Professional Guides</li>
-    </ul>
+    </ul>@endif
 </section>

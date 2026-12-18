@@ -8,9 +8,9 @@ return [
     "sections" => [
         [
             "type" => 'hero',
-            "image" => 'src:2026/03/self-drive-2-scaled.webp',
+            "image" => 'src:2026/02/Gemini_Generated_Image_8jsmc78jsmc78jsm-scaled.png',
             "eyebrow" => 'Drive your Greek adventure',
-            "title" => 'Find the best value self drive',
+            "title" => 'Find the best value Self Drive',
             "accent" => 'Trip to Greece',
             "text" => 'Experience Greece’s stunning landscapes and ancient culture at your own pace with our expertly crafted self-drive itineraries.',
             "trust" => [
@@ -51,7 +51,7 @@ return [
         ],
         [
             "type" => 'intro',
-            "image" => 'src:2026/03/self-drive-2-scaled.webp',
+            "image" => 'src:2026/02/ChatGPT-Image-Feb-11-2026-09_49_58-PM.png',
             "eyebrow" => 'Drive your Greek adventure',
             "title" => 'Your Greece, Your Way',
             "accent" => '',
@@ -88,7 +88,7 @@ return [
             "accent" => 'Real stories.',
             "items" => [
                 [
-                    'Sarah G.',
+                    'Sarah Jenkins',
                     'Google review',
                     'Driving through the Peloponnese was an absolute dream! GoGreeceTours provided the perfect rental car and mapped out an incredibly scenic coastal route. I loved having the independence to stop at quiet fishing villages and ancient ruins at my own pace, knowing my boutique hotels were already secured. Highly recommend their self-drive packages!',
                 ],

@@ -222,8 +222,9 @@ class SourceImport extends Command
                 'slug' => $p['slug'], 'title' => $p['title'], 'nights' => max(1, ($p['days_in_title'] ?: count($p['itinerary'])) - 1),
                 'price_from' => $p['price_from'], 'price_was' => $p['price_was'], 'currency' => 'USD',
                 'summary' => Str::limit($paras[0] ?? '', 480), 'description' => implode('', array_map(fn ($x) => '<p>'.e($x).'</p>', $paras)),
-                'highlights' => $p['highlights'], 'itinerary' => $itinerary, 'overnights' => $p['overnights'],
+                'highlights' => array_map(fn ($h) => ['title' => $h['title'], 'text' => isset($h['bullets']) ? implode("\n", $h['bullets']) : ($h['text'] ?? ''), 'image' => $this->image($this->ref($h['images'][0] ?? null), $p['title'].', '.$h['title']), 'image2' => $this->image($this->ref($h['images'][1] ?? null), $p['title'].', '.$h['title'])], $p['highlights']), 'itinerary' => $itinerary, 'overnights' => $p['overnights'],
                 'inclusions' => $p['includes'], 'exclusions' => [],
+                'map_image' => $this->image($this->ref($p['map'] ?? null), $p['title'].' route map'),
                 'is_published' => true, 'is_sample' => false, 'is_featured' => false, 'sort' => 100 + $i,
                 'seo_title' => preg_replace('/\s*\(\d+ Days?\)\s*$/i', '', $p['title']).' | Go Greece Tours',
                 'meta_description' => Str::limit($paras[0] ?? $p['title'], 155), 'source_url' => $p['url'],
@@ -291,6 +292,14 @@ class SourceImport extends Command
     private function pages(): void
     {
         $this->info('Content pages');
+        foreach (['src:2026/03/hero-image-22-scaled.webp', 'src:2026/03/hero-image-21-scaled.webp', 'src:2026/03/The-Difference-Is-In-The-Details-1-scaled.webp', 'src:2026/03/Our-Simple-Travel-Formula-1-scaled.webp',
+            'src:2026/03/Imagine-New-Zealand.webp', 'src:2026/03/Plan-Your-Trip-2.webp', 'src:2026/03/Confirm-Your-Booking-1.webp', 'src:2026/03/Travel-With-Ease-1.webp', 'src:2026/03/Experience-Greece.webp',
+            'src:2025/12/1.png', 'src:2025/12/2.png', 'src:2025/12/3.png', 'src:2025/12/4.png', 'src:2025/12/5.png'] as $ref) { // photos of /why-us
+            $this->image($ref, 'Why Us');
+        }
+        foreach (['hero-image-20-scaled', 'Our-Story-Your-Adventure', 'What-Sets-Us-Apart-2', 'Our-Story-2'] as $stem) { // photos of /about
+            $this->image('src:2026/03/'.$stem.'.webp', 'About Us');
+        }
         foreach ($this->json('page-content.json')['pages'] as $p) {
             if (in_array($p['slug'], self::SKIP, true)) {
                 continue;
@@ -325,6 +334,7 @@ class SourceImport extends Command
     private function faqs(): void
     {
         $this->info('FAQs (general, from /frequently-asked-questions)');
+        $this->image('src:2026/03/hero-image-26-scaled.webp', 'Greek harbor town'); // hero photo of /faqs
         $page = collect($this->json('page-content.json')['pages'])->firstWhere('slug', 'frequently-asked-questions');
         preg_match_all('~<h3>\s*\d+\.\s*(.*?)</h3>(.*?)(?=<h3>|$)~s', $page['body'], $m, PREG_SET_ORDER);
         $general = fn () => Faq::whereNull('package_id')->whereNull('tour_type_id')->whereNull('destination_id')->whereNull('travel_style_id');

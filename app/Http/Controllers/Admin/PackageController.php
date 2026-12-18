@@ -160,8 +160,9 @@ class PackageController extends AdminController
             'description' => ['nullable', 'string', 'max:50000'],
             'highlights' => ['nullable', 'array', 'max:12'],
             'highlights.*.title' => ['nullable', 'string', 'max:150'],
-            'highlights.*.text' => ['nullable', 'string', 'max:500'],
+            'highlights.*.text' => ['nullable', 'string', 'max:1500'],
             'highlights.*.image' => ['nullable', 'string', 'max:255', 'exists:media,path'],
+            'highlights.*.image2' => ['nullable', 'string', 'max:255', 'exists:media,path'],
             'inclusions' => ['nullable', 'string', 'max:5000'],
             'exclusions' => ['nullable', 'string', 'max:5000'],
             'sort' => ['nullable', 'integer', 'min:0'],
@@ -192,7 +193,7 @@ class PackageController extends AdminController
             'summary' => $data['summary'] ?? null,
             'description' => $this->clean($data['description'] ?? null),
             'highlights' => collect($data['highlights'] ?? [])->filter(fn ($h) => filled($h['title'] ?? null))
-                ->map(fn ($h) => ['title' => trim($h['title']), 'text' => trim((string) ($h['text'] ?? '')), 'image' => ($h['image'] ?? null) ?: null])->values()->all(),
+                ->map(fn ($h) => ['title' => trim($h['title']), 'text' => trim((string) ($h['text'] ?? '')), 'image' => ($h['image'] ?? null) ?: null, 'image2' => ($h['image2'] ?? null) ?: null])->values()->all(),
             'inclusions' => $this->lines($data['inclusions'] ?? ''),
             'exclusions' => $this->lines($data['exclusions'] ?? ''),
             // day photos (copied from gogreecetours.com) are not edited in the form: keep them when the day keeps its title

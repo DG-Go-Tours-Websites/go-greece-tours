@@ -8,9 +8,9 @@ return [
     "sections" => [
         [
             "type" => 'hero',
-            "image" => 'src:2026/03/coach-tour-2-scaled.webp',
+            "image" => 'src:2026/03/hero-image-19-scaled.webp',
             "eyebrow" => 'Your guided Greek journey',
-            "title" => 'Find the best value coach tours',
+            "title" => 'Find the best value Coach Tours',
             "accent" => 'Trip to Greece',
             "text" => 'Experience Greece’s stunning landscapes and ancient culture in total comfort. Let us handle the driving while you relax, socialize, and take in the sights on our expertly crafted guided coach tours.',
             "trust" => [
@@ -51,7 +51,7 @@ return [
         ],
         [
             "type" => 'intro',
-            "image" => 'src:2026/03/coach-tour-2-scaled.webp',
+            "image" => 'src:2026/03/Explore-Premium-Coach-Tours-for-All-Groups-1-scaled.webp',
             "eyebrow" => 'Your guided Greek journey',
             "title" => 'Explore Premium Coach Tours for All Groups',
             "accent" => '',
@@ -79,13 +79,40 @@ return [
             ],
         ],
         [
+            "type" => 'whycards',
+            "slot" => 'after_offer',
+            "title" => 'Why Choose Our Coach Vacations?',
+            "items" => [
+                ['24/7 Support', 'Reliable customer support available anytime, giving you peace of mind throughout your entire trip.'],
+                ['Seamless Travel', 'Expert itineraries planned with care to ensure your journey stays smooth, organized, and stress-free.'],
+                ['Travel with Adventurers', 'Meet fellow travelers who share your love for exploring new places and enjoying meaningful moments.'],
+                ['Comfort & Safety', 'Spacious coaches and skilled drivers ensure comfort and safety from the start of your trip to the end.'],
+            ],
+        ],
+        [
+            "type" => 'support',
+            "slot" => 'after_offer',
+            "title" => 'Enjoy Our Coach Tours With Round-the-Clock Support',
+            "text" => 'Traveling should be about relaxation, cultural discovery, and unforgettable Mediterranean experiences—not worrying about logistics. That’s why our coach tours include round-the-clock support, giving you complete peace of mind across Greece.',
+            "list_title" => 'What Round-the-Clock Support Means for You:',
+            "list" => [
+                ['24/7 Support', 'Assistance available any time of day, from Athens to the islands.'],
+                ['Reliable Service', 'Modern, air-conditioned coaches maintained for ultimate comfort and safety.'],
+                ['Seamless Itineraries', 'Carefully planned routes with accommodations, authentic meals, and excursions completely handled for you.'],
+                ['Peace of Mind', 'Knowing that if ferry schedules or plans shift, help is just a call away.'],
+                ['Local Expertise', 'Support teams and guides who know every Greek destination intimately.'],
+            ],
+            "button" => 'Get Quote Now!',
+            "image" => 'src:2026/03/Enjoy-Our-Coach-Tours-With-Round-the-Clock-Support.webp',
+        ],
+        [
             "type" => 'reviews',
             "eyebrow" => 'What Travelers Are Saying About Our Tours',
             "title" => 'Real travelers.',
             "accent" => 'Real stories.',
             "items" => [
                 [
-                    'Sarah G.',
+                    'Sarah Jenkins',
                     'Google review',
                     'Driving through the Peloponnese was an absolute dream! GoGreeceTours provided the perfect rental car and mapped out an incredibly scenic coastal route. I loved having the independence to stop at quiet fishing villages and ancient ruins at my own pace, knowing my boutique hotels were already secured. Highly recommend their self-drive packages!',
                 ],

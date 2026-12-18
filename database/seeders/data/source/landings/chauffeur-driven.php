@@ -8,9 +8,9 @@ return [
     "sections" => [
         [
             "type" => 'hero',
-            "image" => 'src:2026/03/chauffeur-driven-2-scaled.webp',
+            "image" => 'src:2026/03/hero-image-18-scaled.webp',
             "eyebrow" => 'Sit back & savor Greece',
-            "title" => 'Find the best value chauffeur driven',
+            "title" => 'Find the best value Chauffeur-Driven',
             "accent" => 'Trip to Greece',
             "text" => 'Experience Greece’s stunning landscapes and ancient culture in ultimate comfort. Sit back, relax, and let our professional drivers guide you through expertly crafted itineraries.',
             "trust" => [
@@ -51,7 +51,7 @@ return [
         ],
         [
             "type" => 'intro',
-            "image" => 'src:2026/03/chauffeur-driven-2-scaled.webp',
+            "image" => 'src:2026/03/Travel-in-Luxury-and-Comfort-2-scaled.webp',
             "eyebrow" => 'Sit back & savor Greece',
             "title" => 'Travel in Luxury and Comfort',
             "accent" => '',
@@ -88,7 +88,7 @@ return [
             "accent" => 'Real stories.',
             "items" => [
                 [
-                    'Sarah G.',
+                    'Sarah Jenkins',
                     'Google review',
                     'Driving through the Peloponnese was an absolute dream! GoGreeceTours provided the perfect rental car and mapped out an incredibly scenic coastal route. I loved having the independence to stop at quiet fishing villages and ancient ruins at my own pace, knowing my boutique hotels were already secured. Highly recommend their self-drive packages!',
                 ],

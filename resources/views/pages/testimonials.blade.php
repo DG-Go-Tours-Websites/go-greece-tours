@@ -1,17 +1,24 @@
-{{-- Testimonials, laid out like gogreecetours.com/testimonial: survey hero, a carousel of reviews on the left with the
-     "More reasons to choose us" sidebar on the right, Contact Us Today. Cards: Admin > Testimonials.
-     (The source's Google reviews widget was removed from this page at the owner's request.) --}}
-@extends('layouts.inner', ['testimonialsOn' => false, 'contactBg' => 'bg-brand-sky-light'])
+@extends('layouts.app')
 
-@section('main')
-    @if($testimonials->isNotEmpty())
-        <h1 class="mb-10 text-center text-2xl font-extrabold sm:text-3xl">Guest <span class="text-brand-blue">Testimonials</span></h1>
-        <div data-carousel="all" data-drag-scroll class="-mx-4 flex snap-x snap-mandatory items-start gap-6 overflow-x-auto scroll-px-4 px-4 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:scroll-px-0 sm:px-0">
-            @foreach($testimonials as $r)
-                @include('partials.ggt.testimonial-card', ['class' => 'min-h-[24rem] w-[85%] snap-start sm:w-[calc((100%-1.5rem)/2)] xl:w-[calc((100%-3rem)/3)]', 'readMore' => true])
-            @endforeach
+{{-- Testimonials (own design in the site tokens): photo hero with the survey card, the shared "What Our Explorers Say" reviews section (also used on the home page), then the shared stats band. --}}
+@php $hero = \App\Models\Media::where('original_name', 'owner:testimonials-hero.png')->first(); @endphp
+@section('solid_header', '1')
+@section('content')
+<div class="gg-page">
+    <section class="gg-thero gg-thero--about gg-thero--rev" aria-labelledby="tr-title">
+        @if($hero)<x-picture :path="$hero->path" priority hires sizes="100vw" alt=""/>@endif
+        <div class="gg-thero-in">
+            <h1 id="tr-title" class="gg-faq-h1">Testimonials</h1>
+            <p class="gg-thero-sub gg-faq-sub">See what travelers from around the world are saying about their unforgettable Greek journeys with us.</p>
+            <p class="gg-thero-badge gg-thero-badge--gold">Complete the survey below for exclusive access to our top package deals</p>
+            <x-gg-quiz plain/>
         </div>
-    @else
-        <h1 class="sr-only">Testimonials</h1>
-    @endif
+    </section>
+
+    @include('partials.gg.reviews')
+
+    @include('partials.gg.stats')
+    @include('partials.gg.payments')
+    @include('partials.gg.partners')
+</div>
 @endsection

@@ -36,11 +36,11 @@
     $phoneDisplay = $site['phone_display'] ?: $phone;
 @endphp
 <header class="gg-header {{ $solid ? 'is-solid-page' : '' }}"
-        x-data="{ mobile: false, menu: null, scrolled: {{ $solid ? 'true' : 'false' }}, t: null,
+        x-data="{ mobile: false, menu: null, scrolled: false, t: null,
                   open(n) { clearTimeout(this.t); this.menu = n },
                   shut(n) { this.t = setTimeout(() => { if (this.menu === n) this.menu = null }, 120) } }"
         @keydown.escape="mobile = false; menu = null" @click.outside="menu = null"
-        @if(! $solid) x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24" @endif
+        x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24"
         :class="{ 'is-scrolled': scrolled || mobile, 'is-open': menu }">
     <div class="gg-header-in">
         <a href="{{ route('home') }}" class="gg-logo" aria-label="{{ $site['brand_name'] }}">
@@ -53,7 +53,7 @@
             @foreach($menus as $key => [$label, $href, $cards])
                 @if($key === 'about')<div class="gg-nav-item"><a href="{{ route('faqs') }}" class="gg-nav-link" @if(request()->routeIs('faqs')) aria-current="page" @endif>FAQS</a></div>@endif
                 <div class="gg-nav-item" @mouseenter="open('{{ $key }}')" @mouseleave="shut('{{ $key }}')">
-                    <a href="{{ $href }}" class="gg-nav-link" @focus="open('{{ $key }}')">{{ $label }}<span class="gg-caret" aria-hidden="true"></span></a>
+                    <a href="{{ $href }}" class="gg-nav-link" @focus="open('{{ $key }}')" @if(request()->is('tours/'.(['self' => 'self-drive', 'chauffeur' => 'chauffeur-driven', 'coach' => 'coach-tours'][$key] ?? '-').'*')) aria-current="page" @endif>{{ $label }}<span class="gg-caret" aria-hidden="true"></span></a>
                     <div id="mega-{{ $key }}" x-show="menu === '{{ $key }}'" x-cloak class="gg-mega" @mouseenter="open('{{ $key }}')" @mouseleave="shut('{{ $key }}')">
                         @if(isset($boxes[$key]))
                             @php [$card] = $cards; $trips = $boxes[$key][1]; @endphp

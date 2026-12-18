@@ -98,16 +98,21 @@
                         <button type="button" class="btn btn-outline btn-sm" @click="down(i)" aria-label="Move down">&darr;</button>
                         <button type="button" class="btn btn-outline btn-sm" @click="remove(i)">Remove</button>
                     </div>
-                    <div><label class="field-label" :for="'hl-x-' + i">Short text</label><input :id="'hl-x-' + i" class="field-input" :name="'highlights[' + i + '][text]'" x-model="h.text" maxlength="500"></div>
+                    <div><label class="field-label" :for="'hl-x-' + i">Checklist (one item per line)</label><textarea :id="'hl-x-' + i" class="field-input" rows="5" :name="'highlights[' + i + '][text]'" x-model="h.text" maxlength="1500"></textarea></div>
                     <div><label class="field-label" :for="'hl-i-' + i">Photo</label>
                         <select :id="'hl-i-' + i" class="field-input" :name="'highlights[' + i + '][image]'" x-model="h.image">
                             <option value="">No photo</option>
                             <template x-for="m in media" :key="m.path"><option :value="m.path" x-text="m.alt" :selected="m.path === h.image"></option></template>
                         </select></div>
+                    <div><label class="field-label" :for="'hl-j-' + i">Second photo</label>
+                        <select :id="'hl-j-' + i" class="field-input" :name="'highlights[' + i + '][image2]'" x-model="h.image2">
+                            <option value="">No photo</option>
+                            <template x-for="m in media" :key="m.path"><option :value="m.path" x-text="m.alt" :selected="m.path === h.image2"></option></template>
+                        </select></div>
                 </div>
             </div>
         </template>
-        <button type="button" class="btn btn-outline btn-sm" @click="add({title: '', text: '', image: ''})">+ Add a highlight</button>
+        <button type="button" class="btn btn-outline btn-sm" @click="add({title: '', text: '', image: '', image2: ''})">+ Add a highlight</button>
     </section>
 
     <section class="bg-white rounded-xl shadow p-5" x-data="repeater(@js(array_values($itinerary)))">

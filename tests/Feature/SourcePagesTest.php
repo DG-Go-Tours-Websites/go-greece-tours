@@ -48,6 +48,36 @@ class SourcePagesTest extends TestCase
         $this->get('/tours/self-drive')->assertOk()->assertSee('The Open Road,')->assertSee('on a Self-Drive Tour.');
     }
 
+    public function test_self_drive_page_follows_the_source_layout(): void
+    {
+        $this->seedContent();
+        $html = $this->get('/tours/self-drive')->assertOk()->getContent();
+
+        $this->assertSame(1, preg_match_all('/<h1[\s>]/', $html));
+        $this->assertStringContainsString('gg-thero', $html);                       // hero with the plain survey
+        $this->assertStringContainsString('gg-card--grid', $html);                  // three-column package grid
+        $this->assertStringContainsString('110 People Booked This Month', $html);   // counters copied from the source
+        $this->assertStringContainsString('Customer Reviews', $html);
+        foreach (['Special Offers for All Travelers', 'Embark on Your Next Adventure', 'What Our Explorers Say', 'Stress-Free Payments', 'Our Partners', 'Our Articles'] as $title) {
+            $this->assertStringContainsString($title, $html);
+        }
+    }
+
+    public function test_coach_tours_page_has_the_two_extra_sections_after_special_offers(): void
+    {
+        $this->seedContent();
+        $html = $this->get('/tours/coach-tours')->assertOk()->getContent();
+
+        foreach (['Why Choose Our Coach Vacations?', '24/7', 'Travel with Adventurers', 'Comfort &amp; Safety',
+            'Enjoy Our Coach Tours With Round-the-Clock Support', 'What Round-the-Clock Support Means for You:', 'Get Quote Now!'] as $text) {
+            $this->assertStringContainsString($text, $html);
+        }
+        $this->assertLessThan(strpos($html, 'Why Choose Our Coach Vacations?'), strpos($html, 'Special Offers for All Travelers'));
+        $this->assertLessThan(strpos($html, 'Embark on Your Next Adventure'), strpos($html, 'Enjoy Our Coach Tours With Round-the-Clock Support'));
+        $this->assertStringNotContainsString('Why Choose Our Coach Vacations?', $this->get('/tours/self-drive')->getContent());
+        $this->assertStringContainsString('gg-card-off', preg_replace('/<style.*?<\/style>/s', '', $html));
+    }
+
     public function test_content_page_shows_its_text_headline_and_listed_packages(): void
     {
         $this->seedContent();
@@ -88,8 +118,8 @@ class SourcePagesTest extends TestCase
             'itinerary' => [['title' => 'HISTORIC LONDON', 'body' => 'Tower of London.', 'images' => []]],
             'overnights' => [['place' => 'London', 'nights' => 5]], 'inclusions' => ['Daily Breakfast'], 'highlights' => ['See the Crown Jewels.']]);
 
-        $this->get($pkg->url())->assertOk()->assertSee('Icons of England (6 Days)')->assertSee('Day 1: HISTORIC LONDON')
-            ->assertSee('London – 5 Nights')->assertSee('Daily Breakfast')->assertSee('See the Crown Jewels.')->assertDontSee('Get a quote for this trip');
+        $this->get($pkg->url())->assertOk()->assertSee('Icons of England (6 Days)')->assertSee('Day 1')->assertSee('HISTORIC LONDON')
+            ->assertSee('5 nights hotel accommodation in London')->assertSee('Daily Breakfast')->assertSee('See the Crown Jewels.')->assertDontSee('Get a quote for this trip');
         $this->get('/packages')->assertOk()->assertSee('Icons of England');
     }
 

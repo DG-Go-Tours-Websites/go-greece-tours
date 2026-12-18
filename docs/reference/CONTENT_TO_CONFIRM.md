@@ -44,3 +44,8 @@ Nothing below was invented as fact. Each item is copied from gogreecetours.com o
 - The expired "Summer 2026, reserve by May 15th" deadline was dropped from Special Offers; "Save up to $1,000" is kept.
 - Body text uses the system sans-serif, as the source renders it (Inter is declared there but never loaded).
 - Home "Three Ways To Travel" cards show review counts copied from the source (Self Drive 24, Chauffeur Driven 28, Coach Tours 25; hard-coded in `home.blade.php`): confirm they are real for Go Greece Tours.
+
+- **Tour-type pages: package card numbers** (`database/seeders/data/source/trip-badges.php`): "N People Booked This Month" and "N Customer Reviews" per package are copied from gogreecetours.com; confirm they are real for Go Greece Tours (some packages have none on the source).
+
+- Package page trust pills (copied from the owner’s screenshot): "Trusted by 10,000+ Luxury Travelers", "Rated 4.9/5 on Google & Trip Advisor", "Tailored Adventure for Over 10 Years". Confirm they are true. Day photos: no package has per-day photos imported yet; add them to the itinerary days or the gallery.
+- Package Map tab: each package shows the route-map image its source page uses (30 different files). On the source, "Mainland to Island: Peloponnese to Paros" uses a map titled "Cyclades Escape" (a source mismatch, copied as is); replace it if wrong. The map image is import-only (no admin field yet).

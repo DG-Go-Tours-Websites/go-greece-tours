@@ -21,6 +21,7 @@ Route::get('/travel-styles/{slug}', [\App\Http\Controllers\TravelStyleController
 Route::get('/tours/{slug}', [TourTypeController::class, 'show'])->name('tours.show');
 
 Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/why-us', [PageController::class, 'whyUs'])->name('why-us');
 Route::get('/meet-our-team', [PageController::class, 'team'])->name('team');
 Route::get('/testimonials', [PageController::class, 'testimonials'])->name('testimonials');
 Route::get('/faqs', [PageController::class, 'faqs'])->name('faqs');

@@ -40,8 +40,8 @@ class Package extends Model
     public function highlightItems(): array
     {
         return collect($this->highlights ?? [])->map(fn ($h) => is_array($h)
-            ? ['title' => (string) ($h['title'] ?? ''), 'text' => (string) ($h['text'] ?? ''), 'image' => ($h['image'] ?? null) ?: null]
-            : ['title' => (string) $h, 'text' => '', 'image' => null])->filter(fn ($h) => $h['title'] !== '')->values()->all();
+            ? ['title' => (string) ($h['title'] ?? ''), 'text' => (string) ($h['text'] ?? ''), 'image' => ($h['image'] ?? null) ?: null, 'image2' => ($h['image2'] ?? null) ?: null]
+            : ['title' => (string) $h, 'text' => '', 'image' => null, 'image2' => null])->filter(fn ($h) => $h['title'] !== '')->values()->all();
     }
 
     /** Extra destinations this package is also featured on (besides its main destination_id). */

@@ -427,11 +427,13 @@ document.addEventListener('mouseup', (e) => {
 });
 
 /* Alpine starts in small pieces. One Alpine.start() over the whole page was a single ~175 ms task on a mid-range phone (the menus alone
-   hold over a hundred directives). The hero, the header bar and the quiz start straight away; the mega menu panels, the phone menu, every
-   later section, the footer and the pop-up each start in their own task right after, so the page never blocks for long. */
-const lazyRoots = [...document.querySelectorAll(
+   hold over a hundred directives). Only the header bar starts straight away; then the hero (with the quiz card) starts in its own task,
+   and after it the mega menu panels, the phone menu, every later section, the footer and the pop-up, one task each, so the page never
+   blocks for long. (The hero's first quiz question is already in the HTML, so the card shows from the first paint.) */
+const heroRoot = document.querySelector('.gg-page > section:first-child');
+const lazyRoots = [heroRoot, ...document.querySelectorAll(
     '.gg-mega, #mobile-menu, #enquiry-modal, .gg-page > section:not(:first-child), .gg-page > div:not(:first-child):not(.gg-ticker), footer, nav.gg-mcta'
-)].filter((el, i, all) => !all.some((o) => o !== el && o.contains(el)));
+)].filter((el, i, all) => el && all.indexOf(el) === i && !all.some((o) => o && o !== el && o.contains(el)));
 lazyRoots.forEach((el) => el.setAttribute('x-ignore', ''));
 Alpine.start();
 (async () => {

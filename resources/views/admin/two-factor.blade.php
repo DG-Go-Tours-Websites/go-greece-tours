@@ -1,26 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Enter your code | {{ $site['brand_name'] }}</title>
-    @vite(['resources/css/app.css'])
-</head>
-<body class="admin-theme min-h-screen bg-brand-blue grid place-items-center p-4">
-    <main class="w-full max-w-sm bg-white rounded-2xl shadow-card p-7 border-t-8 border-brand-red">
-        <h1 class="text-2xl">Enter your code</h1>
-        <p class="text-ink-soft mt-1">Open your authenticator app and type the 6-digit code. Lost your phone? Type one of your recovery codes.</p>
-        <form method="POST" action="{{ route('admin.login.code.submit') }}" class="mt-6 space-y-4">
-            @csrf
-            <div>
-                <label for="code" class="field-label">Code</label>
-                <input id="code" name="code" required autofocus autocomplete="one-time-code" maxlength="20" class="field-input">
-            </div>
-            @error('code')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-            <button class="btn btn-primary w-full" type="submit">Verify</button>
-        </form>
-        <p class="mt-4 text-sm"><a class="underline" href="{{ route('admin.login') }}">Back to sign in</a></p>
-    </main>
-</body>
-</html>
+@extends('admin.auth-layout')
+@section('title', 'Enter your code')
+
+@section('card')
+    <h1 class="text-3xl font-bold">Enter your code</h1>
+    <p class="mt-1 text-ink-soft">Open your authenticator app and type the 6-digit code. Lost your phone? Type one of your recovery codes.</p>
+    <form method="POST" action="{{ route('admin.login.code.submit') }}" class="mt-7 space-y-5">
+        @csrf
+        <div>
+            <label for="code" class="field-label">Code</label>
+            <input id="code" name="code" required autofocus autocomplete="one-time-code" inputmode="numeric" maxlength="20" placeholder="123456" class="field-input text-center text-xl tracking-[.3em]">
+        </div>
+        @error('code')<p class="field-error" role="alert">{{ $message }}</p>@enderror
+        <button class="btn btn-primary btn-lg w-full" type="submit">Verify</button>
+    </form>
+    <p class="mt-6 text-center text-sm"><a class="underline hover:text-brand-red" href="{{ route('admin.login') }}">&larr; Back to sign in</a></p>
+@endsection

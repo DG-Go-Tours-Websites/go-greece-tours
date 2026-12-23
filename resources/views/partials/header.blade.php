@@ -84,7 +84,7 @@
             <div class="gg-nav-item"><a href="{{ route('contact') }}" class="gg-nav-link" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact Us</a></div>
         </nav>
 
-        <button type="button" class="gg-mobile-btn" :aria-expanded="mobile" aria-controls="mobile-menu" @click="mobile = !mobile">
+        <button type="button" class="gg-mobile-btn" aria-label="Menu" :aria-label="mobile ? 'Close menu' : 'Open menu'" :aria-expanded="mobile" aria-controls="mobile-menu" @click="mobile = !mobile">
             <span x-text="mobile ? 'Close' : 'Menu'">Menu</span>
             <x-icon name="menu" class="size-6" x-show="!mobile"/>
             <x-icon name="x" class="size-6" x-show="mobile" x-cloak/>

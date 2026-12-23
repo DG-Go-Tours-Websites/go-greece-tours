@@ -563,3 +563,21 @@ document.addEventListener('toggle', (e) => {
         d.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
     }
 }, true);
+
+/* Sections below the first screen are rendered late (content-visibility: auto in greece-home.css), so their heights change a little
+   the first time they are laid out. After the page has loaded, or the address "#something" changes, put the page back on the
+   anchor target (a menu link such as /#pk-coach-tours) once that has settled; stop as soon as the visitor scrolls themselves. */
+(() => {
+    let moved = false;
+    ['wheel', 'touchmove', 'keydown'].forEach((ev) => addEventListener(ev, () => { moved = true; }, { passive: true, once: true }));
+    const realign = () => {
+        if (moved) return;
+        let id = '';
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+        const el = id && document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'instant' });
+    };
+    const later = () => [120, 450, 900].forEach((ms) => setTimeout(realign, ms));
+    if (location.hash) addEventListener('load', later, { once: true });
+    addEventListener('hashchange', () => { moved = false; later(); });
+})();

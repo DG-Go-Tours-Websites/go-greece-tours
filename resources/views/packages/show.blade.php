@@ -23,6 +23,12 @@
     $currency = ['USD' => '$', 'EUR' => '€', 'GBP' => '£'][$package->currency ?? 'USD'] ?? '$';
 @endphp
 @section('solid_header', '1')
+{{-- The hero photo is the largest thing on screen: start fetching it before the inline CSS has been read (speed, LCP). --}}
+@if($package->coverPath() && ($heroMedia = \App\Models\Media::forPath($package->coverPath())))
+    @push('head')
+        <link rel="preload" as="image" imagesrcset="{{ $heroMedia->srcset() }}" imagesizes="100vw" fetchpriority="high">
+    @endpush
+@endif
 @section('content')
 <div class="gg-page">
     <section class="gg-thero gg-thero--pk" aria-labelledby="pk-title">

@@ -15,7 +15,7 @@
         <h2 id="why-title" style="margin:0;font:600 43px/51.6px var(--gg-serif);color:#fff;text-transform:capitalize;max-width:620px">Why Choose Go Greece Tours?</h2>
         <div class="gg-why-grid" data-gg-snap>
             @foreach($why as [$t, $d, $ic])
-                <div class="gg-why-item"><img src="{{ $img($ic) }}" alt="" width="59" height="59" loading="lazy"><div><h4>{{ $t }}</h4><p>{{ $d }}</p></div></div>
+                <div class="gg-why-item"><img src="{{ $img($ic) }}" alt="" width="59" height="59" loading="lazy"><div><h3>{{ $t }}</h3><p>{{ $d }}</p></div></div>
             @endforeach
         </div>
     </div>

@@ -42,10 +42,10 @@
                 <p class="gg-hero-lead">Self‑drive, chauffeur‑driven, or guided coach — tailor‑made Greek itineraries with hand‑picked hotels, curated activities and a team on call every day of your trip.</p>
                 <div class="gg-hero-rule" aria-hidden="true"></div>
                 <div class="gg-hero-stats">
-                    <div><h3>120+</h3><p>Greece<br>Locations</p></div>
-                    <div><h3>89</h3><p>Private<br>Tours</p></div>
-                    <div><h3>15</h3><p>Professional Guides</p></div>
-                    <div><h3>182+</h3><p>Excellent<br>Reviews</p></div>
+                    <div><p class="gg-hn">120+</p><p>Greece<br>Locations</p></div>
+                    <div><p class="gg-hn">89</p><p>Private<br>Tours</p></div>
+                    <div><p class="gg-hn">15</p><p>Professional Guides</p></div>
+                    <div><p class="gg-hn">182+</p><p>Excellent<br>Reviews</p></div>
                 </div>
             </div>
             <div class="gg-hero-col"><x-gg-quiz/></div>
@@ -88,7 +88,7 @@
                             <p>{{ $text }}</p>
                             <div class="gg-way-cta">
                                 <button type="button" class="gg-btn" data-title="Get a quote: {{ $name }}" @click="$store.modal.show({form:'tour_card', ...$el.dataset})">Get a Quote</button>
-                                <a class="more" href="{{ route('tours.show', $slug) }}">More Info</a>
+                                <a class="more" href="{{ route('tours.show', $slug) }}">View Details</a>
                             </div>
                         </div>
                     </article>
@@ -120,7 +120,7 @@
                     <a href="{{ route('tours.show', $slug) }}" class="gg-pk-side" style="background-image:url('{{ $img($sidePhoto) }}')">
                         <img src="{{ $img($sideIcon) }}" alt="" width="69" height="66">
                         <h3 @if($n !== 0) id="pk-{{ $slug }}" @endif>{{ $title }}</h3>
-                        <h5>{{ $tag }}</h5>
+                        <p class="gg-pk-tag">{{ $tag }}</p>
                     </a>
                     <div class="gg-car" data-gg-slider data-per="2" data-gap="30">
                         <div class="gg-car-vp" data-gg-vp>

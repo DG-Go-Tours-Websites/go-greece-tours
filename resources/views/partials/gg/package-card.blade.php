@@ -21,9 +21,9 @@
             @endif
         </div>
         <div class="gg-card-rev"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>@if(! empty($badge['reviews']))<span>{{ $badge['reviews'] }} Customer Reviews</span>@else<a href="{{ route('testimonials') }}">Customer Reviews</a>@endif</div>
-        <h6>Package Inclusions:</h6>
+        <h4>Package Inclusions:</h4>
         <ul>@foreach($inc as $i)<li>{{ $i }}</li>@endforeach</ul>
-        <a href="{{ $package->url() }}" class="gg-card-more">More Info <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+        <a href="{{ $package->url() }}" class="gg-card-more">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
         <button type="button" class="gg-btn" data-title="Get a quote: {{ $package->title }}" @click="$store.modal.show({form:'package_quote', packageId: {{ $package->id }}, ...$el.dataset})">Get Free Quote</button>
     </div>
 </article>

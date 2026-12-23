@@ -22,7 +22,7 @@ $articles = [
                         </ul>
                         <h3><a href="{{ $post ? route('blog.show', $post->slug) : route('blog.index') }}">{{ $title }}</a></h3>
                         <hr>
-                        <a class="gg-art-read" href="{{ $post ? route('blog.show', $post->slug) : route('blog.index') }}"><span>Read More</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+                        <a class="gg-art-read" href="{{ $post ? route('blog.show', $post->slug) : route('blog.index') }}"><span>Read Article</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
                     </div>
                 </article>
             @endforeach

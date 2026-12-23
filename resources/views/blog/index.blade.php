@@ -34,7 +34,7 @@
                             </p>
                             <h2><a href="{{ route('blog.show', $p->slug) }}">{{ $p->title }}</a></h2>
                             <hr>
-                            <a href="{{ route('blog.show', $p->slug) }}" class="gg-bl-more">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><span class="sr-only">: {{ $p->title }}</span></a>
+                            <a href="{{ route('blog.show', $p->slug) }}" class="gg-bl-more">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><span class="sr-only">: {{ $p->title }}</span></a>
                         </div>
                     </article>
                 @endforeach

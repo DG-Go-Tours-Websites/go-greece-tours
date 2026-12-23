@@ -26,3 +26,6 @@ Artisan::command('admin:reset-security {email}', function (TwoFactor $twoFactor)
     $user->passkeys()->delete();
     $this->info('Two-factor and passkeys removed for '.$user->email.'.');
 })->purpose('Turn off two-factor and remove passkeys for one admin');
+
+// Trash: remove items that have waited 60 days (needs the server's usual `schedule:run` cron entry).
+Illuminate\Support\Facades\Schedule::command('history:purge-trash')->dailyAt('03:30')->withoutOverlapping();

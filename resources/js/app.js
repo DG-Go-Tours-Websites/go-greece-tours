@@ -106,44 +106,71 @@ Alpine.data('enquiryForm', (opts = {}) => ({
         });
     },
 
-    /** Phone: the chosen country's dial code is written into the phone box, and the length is checked per country (same table as the server, Countries::LENGTHS). */
+    /**
+     * Phone: picking a country writes its dial code into the box; only digits can be typed (the dial code is managed for you); the number
+     * cannot be longer than the country allows (typing or pasting more shows the "valid phone number" error); too short or too long is
+     * checked per country (same table as the server, Countries::LENGTHS).
+     */
     initPhone() {
         const form = this.$el, sel = form.querySelector('[name="phone_country"]'), input = form.querySelector('[name="phone"]');
         let table = {};
         try { table = JSON.parse(form.dataset.phones || '{}'); } catch { return; }
         if (!sel || !input) return;
-        const dial = () => (table[sel.value] || [])[0] || '';
-        // Put the new dial code in front, replacing a dial code that is already there ("+44 7911..." -> "+1 7911...").
-        const apply = () => {
-            const d = dial();
-            if (!d) return;
-            const rest = input.value.trim().replace(/^\+\d{0,4}\s*/, '');
-            input.value = `${d} ${rest}`;
-            if (this.errors.phone) this.checkPhone();
+        input.setAttribute('inputmode', 'tel');
+        const rule = () => table[sel.value] || ['', 4, 14];
+        const dial = () => rule()[0] || '';
+        const country = () => (sel.options[sel.selectedIndex]?.text || '').replace(/^\+\d+\s*/, '').replace(/\s*\(.*$/, '');
+        // The national digits in the box: the dial code (typed or kept) is not counted.
+        const national = (value) => {
+            let digits = value.replace(/\D/g, '');
+            const dd = dial().replace(/\D/g, '');
+            if (value.trim().startsWith('+') && dd && digits.startsWith(dd)) digits = digits.slice(dd.length);
+            return digits;
         };
-        const onlyDial = () => input.value.replace(/\D/g, '') === dial().replace(/\D/g, '');
-        // Every form starts with the default country's dial code in the box (compact forms included).
-        if (!input.value.trim()) input.value = `${dial()} `;
-        sel.addEventListener('change', apply);
-        // Re-picking the country that is already selected fires no "change", so also fill an emptied box when the select is used.
-        ['focus', 'click'].forEach((ev) => sel.addEventListener(ev, () => { if (!input.value.trim()) input.value = `${dial()} `; }));
-        input.addEventListener('focus', () => { if (!input.value.trim()) input.value = `${dial()} `; });
-        input.addEventListener('blur', () => { if (!onlyDial()) this.checkPhone(); });
-        input.addEventListener('input', () => { if (this.errors.phone) this.checkPhone(); });
-        this.checkPhone = () => {
-            const [d, min, max] = table[sel.value] || ['', 4, 14];
-            const country = (sel.options[sel.selectedIndex]?.text || '').replace(/\s*\(.*$/, '');
-            let digits = input.value.replace(/\D/g, '');
-            const dd = d.replace(/\D/g, '');
-            if (input.value.trim().startsWith('+') && digits.startsWith(dd)) digits = digits.slice(dd.length);
-            if (sel.value !== 'IT') digits = digits.replace(/^0+/, '');
+        // A leading trunk 0 ("07911...") is not part of the number (except in Italy), so it does not count towards the limit.
+        const counted = (digits) => (sel.value === 'IT' ? digits : digits.replace(/^0+/, ''));
+        const message = (n) => {
+            const [d, min, max] = rule();
             const expect = min === max ? `${min} digits` : `${min} to ${max} digits`;
-            let msg = '';
-            if (!digits.length) msg = 'Please enter your phone number.';
-            else if (digits.length < min) msg = `This number is too short. Numbers in ${country} have ${expect} after ${d}.`;
-            else if (digits.length > max) msg = `This number is too long. Numbers in ${country} have ${expect} after ${d}.`;
+            if (!n) return 'Please enter your phone number.';
+            if (n < min) return `Please enter a valid phone number: numbers in ${country()} have ${expect} after ${d} (this one is too short).`;
+            if (n > max) return `Please enter a valid phone number: numbers in ${country()} have ${expect} after ${d} (this one is too long).`;
+            return '';
+        };
+        const setError = (msg) => {
             const { phone, ...others } = this.errors;
             this.errors = msg ? { ...others, phone: [msg] } : others;
+        };
+        // Rewrite the box as "<dial code> <digits>", cut to the longest number the country allows. Returns true when digits were cut off.
+        const normalise = () => {
+            const d = dial();
+            if (!d) return false;
+            let digits = national(input.value);
+            const max = rule()[2];
+            const zeros = sel.value === 'IT' ? 0 : digits.length - digits.replace(/^0+/, '').length;
+            const cut = digits.length > max + zeros;
+            if (cut) digits = digits.slice(0, max + zeros);
+            const next = digits ? `${d} ${digits}` : `${d} `;
+            if (input.value !== next) input.value = next;
+            return cut;
+        };
+        const apply = () => { normalise(); if (this.errors.phone) this.checkPhone(); };
+        const onlyDial = () => !national(input.value);
+        // Every form starts with the default country's dial code in the box (compact forms included).
+        normalise();
+        sel.addEventListener('change', apply);
+        // Re-picking the country that is already selected fires no "change", so also fill an emptied box when the select is used.
+        ['focus', 'click'].forEach((ev) => sel.addEventListener(ev, () => { if (!input.value.trim()) normalise(); }));
+        input.addEventListener('focus', () => { if (!input.value.trim()) normalise(); });
+        input.addEventListener('blur', () => { if (!onlyDial()) this.checkPhone(); });
+        input.addEventListener('input', () => {
+            const cut = normalise();
+            if (cut) setError(message(counted(national(input.value)).length + 1)); // one more digit than allowed was typed or pasted
+            else if (this.errors.phone) this.checkPhone();
+        });
+        this.checkPhone = () => {
+            const msg = message(counted(national(input.value)).length);
+            setError(msg);
             return !msg;
         };
     },

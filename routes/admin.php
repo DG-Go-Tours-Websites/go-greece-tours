@@ -15,7 +15,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('login/passkey', [Admin\AuthController::class, 'passkeyLogin'])->middleware('throttle:10,1')->name('login.passkey');
     });
 
-    Route::middleware(['auth:admin', 'admin.role'])->group(function () {
+    Route::middleware(['auth:admin', 'admin.role', \App\Http\Middleware\RecordVersions::class])->group(function () {
         Route::post('logout', [Admin\AuthController::class, 'logout'])->name('logout');
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
 
@@ -67,7 +67,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('snippets', Admin\SnippetController::class)->except('show'); // Header & Footer code (administrators only)
         Route::get('maintenance', [Admin\MaintenanceController::class, 'edit'])->name('maintenance.edit');   // maintenance mode on/off (administrators only)
         Route::put('maintenance', [Admin\MaintenanceController::class, 'update'])->name('maintenance.update');
-        Route::get('history', [Admin\HistoryController::class, 'index'])->name('history.index');   // who changed what and when (administrators only)
+        // History: everyone with access can read it (editors only see content areas); restoring is administrators only (not in EDITOR_AREAS).
+        Route::get('history', [Admin\HistoryController::class, 'index'])->name('history.index');
+        Route::get('history/{log}', [Admin\HistoryController::class, 'show'])->whereNumber('log')->name('history.show');
+        Route::get('history/{log}/restore/{which}', [Admin\HistoryController::class, 'restoreForm'])->whereNumber('log')->whereIn('which', ['before', 'after'])->name('history.restore.form');
+        Route::post('history/{log}/restore/{which}', [Admin\HistoryController::class, 'restore'])->whereNumber('log')->whereIn('which', ['before', 'after'])->name('history.restore');
+        // Trash (administrators only): restore, or delete permanently after re-confirming with the password or a passkey.
+        Route::get('trash', [Admin\TrashController::class, 'index'])->name('trash.index');
+        Route::post('trash/{type}/{id}/restore', [Admin\TrashController::class, 'restore'])->whereNumber('id')->name('trash.restore');
+        Route::get('trash/{type}/{id}/delete', [Admin\TrashController::class, 'confirmDelete'])->whereNumber('id')->name('trash.delete');
+        Route::post('trash/passkey-options', [Admin\TrashController::class, 'passkeyOptions'])->middleware('throttle:10,1')->name('trash.passkey-options');
+        Route::delete('trash/{type}/{id}', [Admin\TrashController::class, 'destroy'])->whereNumber('id')->middleware('throttle:10,1')->name('trash.destroy');
         Route::resource('users', Admin\AdminUserController::class)->except('show');
         Route::delete('users/{user}/security', [Admin\AdminUserController::class, 'resetSecurity'])->name('users.reset-security');
         // My security: everyone manages their own two-factor and passkeys.

@@ -73,3 +73,25 @@ const form = document.querySelector('[data-passkey-add]');
 if (form) {
     bind(form, 'submit', form.querySelector('button'), () => add(form, form.elements._token.value));
 }
+
+// Re-confirm with a passkey before an irreversible action (Trash > Delete permanently).
+const reconfirm = document.querySelector('[data-passkey-reconfirm]');
+if (reconfirm) {
+    const button = reconfirm.querySelector('button');
+    const token = document.querySelector('input[name="_token"]').value;
+    bind(button, 'click', button, async () => {
+        const { publicKey } = await post(reconfirm.dataset.optionsUrl, token);
+        publicKey.challenge = toBytes(publicKey.challenge);
+        const credential = await navigator.credentials.get({ publicKey });
+        const target = document.querySelector('[data-reconfirm-form]');
+        for (const [name, value] of Object.entries({
+            passkey_id: toText(credential.rawId),
+            passkey_client_data: toText(credential.response.clientDataJSON),
+            passkey_authenticator_data: toText(credential.response.authenticatorData),
+            passkey_signature: toText(credential.response.signature),
+        })) {
+            target.elements[name].value = value;
+        }
+        target.submit();
+    });
+}

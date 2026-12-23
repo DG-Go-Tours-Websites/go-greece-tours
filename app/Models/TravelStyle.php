@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /** A way of travelling (Slow, Scenic, Luxury...). Packages can have several; each style has a page at /travel-styles/{slug}. */
 class TravelStyle extends Model
 {
     use \App\Concerns\LogsActivity;
+    use SoftDeletes;
 
     protected $guarded = [];
 

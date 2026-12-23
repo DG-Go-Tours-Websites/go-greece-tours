@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Faq extends Model
 {
     use \App\Concerns\LogsActivity;
+    use SoftDeletes;
 
     /** Columns that put an FAQ on one page instead of the home page (package FAQs live inside each package). */
     public const PAGES = ['tour_type_id' => 'Tour type', 'destination_id' => 'Destination', 'travel_style_id' => 'Travel style'];

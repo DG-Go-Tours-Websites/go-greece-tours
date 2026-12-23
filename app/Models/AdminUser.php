@@ -62,7 +62,8 @@ class AdminUser extends Authenticatable
         if ($this->isAdministrator()) {
             return true;
         }
-        if (in_array($routeName, ['admin.dashboard', 'admin.logout'], true)) {
+        // Editors may read the History (the controller limits it to their content areas) but not restore anything.
+        if (in_array($routeName, ['admin.dashboard', 'admin.logout', 'admin.history.index', 'admin.history.show'], true)) {
             return true;
         }
         $parts = explode('.', (string) $routeName);

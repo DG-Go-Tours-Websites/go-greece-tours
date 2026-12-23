@@ -71,10 +71,10 @@ class Countries
             return 'Please enter your phone number.';
         }
         if ($n < $min) {
-            return "This number is too short. Numbers in ".self::all()[$iso][0]." have {$expect} after {$dial}.";
+            return "Please enter a valid phone number: numbers in ".self::all()[$iso][0]." have {$expect} after {$dial} (this one is too short).";
         }
         if ($n > $max) {
-            return "This number is too long. Numbers in ".self::all()[$iso][0]." have {$expect} after {$dial}.";
+            return "Please enter a valid phone number: numbers in ".self::all()[$iso][0]." have {$expect} after {$dial} (this one is too long).";
         }
 
         return null;

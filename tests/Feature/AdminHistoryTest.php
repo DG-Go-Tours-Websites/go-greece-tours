@@ -81,6 +81,6 @@ class AdminHistoryTest extends TestCase
 
         auth('admin')->logout();
         $this->actingAs($this->user('editor'), 'admin');
-        $this->get('/admin/history')->assertForbidden();
+        $this->get('/admin/history')->assertOk(); // editors may read the history (content areas only); restoring is administrators only, see HistoryRollbackTest
     }
 }

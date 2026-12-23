@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TeamMember extends Model
 {
     use \App\Concerns\LogsActivity;
+    use SoftDeletes;
 
     protected $guarded = [];
 

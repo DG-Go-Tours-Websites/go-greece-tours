@@ -212,7 +212,7 @@ class PackageController extends AdminController
         $package->featuredDestinations()->sync(array_values(array_diff(array_map('intval', $data['featured_destinations'] ?? []), [(int) $package->destination_id])));
 
         // FAQs: replaced wholesale
-        $package->faqs()->delete();
+        $package->faqs()->forceDelete();
         foreach (collect($data['faqs'] ?? [])->filter(fn ($f) => filled($f['question'] ?? null) && filled($f['answer'] ?? null))->values() as $i => $f) {
             Faq::create(['package_id' => $package->id, 'question' => $f['question'], 'answer' => $f['answer'], 'sort' => $i]);
         }

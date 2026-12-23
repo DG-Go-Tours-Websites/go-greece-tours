@@ -20,7 +20,7 @@
 </form>
 
 <div class="bg-white rounded-xl shadow overflow-x-auto"><table class="w-full text-sm">
-    <thead class="bg-gray-50 text-left"><tr><th class="p-3 whitespace-nowrap">Date and time</th><th class="p-3">Who</th><th class="p-3">Action</th><th class="p-3">Details</th></tr></thead>
+    <thead class="bg-gray-50 text-left"><tr><th class="p-3 whitespace-nowrap">Date and time</th><th class="p-3">Who</th><th class="p-3">Action</th><th class="p-3">Details</th><th class="p-3"></th></tr></thead>
     <tbody>@forelse($logs as $l)
         <tr class="border-t align-top">
             <td class="p-3 whitespace-nowrap">{{ $l->created_at?->format('d M Y, H:i') }}</td>
@@ -31,12 +31,13 @@
                 @if($l->changes)
                     <details class="mt-1 text-xs"><summary class="cursor-pointer font-bold underline">See what changed</summary>
                         <ul class="mt-1 space-y-1">@foreach($l->changes as $field => [$old, $new])
-                            <li><span class="font-bold">{{ str_replace('_', ' ', $field) }}:</span> <span class="text-ink-soft line-through">{{ $old === null || $old === '' ? '(empty)' : $old }}</span> &rarr; {{ $new === null || $new === '' ? '(empty)' : $new }}</li>
+                            <li><span class="font-bold">{{ str_replace('_', ' ', $field) }}:</span> @if($old === '(hidden)' && $new === '(hidden)')<em>changed (value hidden)</em>@else<span class="text-ink-soft line-through">{{ $old === null || $old === '' ? '(empty)' : $old }}</span> &rarr; {{ $new === null || $new === '' ? '(empty)' : $new }}@endif</li>
                         @endforeach</ul></details>
                 @endif
                 @if($l->ip)<span class="mt-1 block text-xs text-ink-soft">IP {{ $l->ip }}</span>@endif
             </td>
+            <td class="p-3 whitespace-nowrap">@if($l->snapshot_before || $l->snapshot_after)<a class="btn btn-outline btn-sm" href="{{ route('admin.history.show', $l) }}">View</a>@endif</td>
         </tr>
-    @empty<tr><td colspan="4" class="p-6 text-ink-soft">Nothing recorded yet. Changes made in the admin from now on will appear here.</td></tr>@endforelse</tbody></table></div>
+    @empty<tr><td colspan="5" class="p-6 text-ink-soft">Nothing recorded yet. Changes made in the admin from now on will appear here.</td></tr>@endforelse</tbody></table></div>
 <div class="mt-4">{{ $logs->links() }}</div>
 @endsection

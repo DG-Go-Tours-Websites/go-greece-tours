@@ -100,6 +100,12 @@ class ActivityLog extends Model
     }
 
     /** $hideAll: the row is a secret setting (the field is called "value", so its key decides). */
+    /** Public wrapper used by the version recorder. */
+    public static function cleanChanges(array $changes): array
+    {
+        return self::clean($changes);
+    }
+
     private static function clean(array $changes, bool $hideAll = false): array
     {
         $out = [];

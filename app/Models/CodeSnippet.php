@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 
 /** A script, style or HTML block an administrator injects into the public pages (Admin > Header & Footer). */
 class CodeSnippet extends Model
 {
     use \App\Concerns\LogsActivity;
+    use SoftDeletes;
 
     public const CACHE_KEY = 'code_snippets.active';
 

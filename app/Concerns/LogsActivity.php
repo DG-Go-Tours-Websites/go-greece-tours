@@ -17,6 +17,11 @@ trait LogsActivity
 
     public function logActivity(string $action): void
     {
+        // Versioned items get a full before/after entry from the RecordVersions middleware instead.
+        if (app(\App\Services\History\VersionContext::class)->active && \App\Services\History\Versions::rootOf($this)) {
+            return;
+        }
+
         $changes = ActivityLog::diff($this, $action);
         foreach ($this->activityIgnore ?? [] as $field) {
             unset($changes[$field]);

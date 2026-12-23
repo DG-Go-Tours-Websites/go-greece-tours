@@ -124,8 +124,18 @@ function ggPages(track) {
 
 function initGgHome() {
     document.querySelectorAll('[data-gg-pages]').forEach(ggPages);
-    document.querySelectorAll('[data-gg-snap]').forEach(ggSnapDots);
-    document.querySelectorAll('[data-gg-slider]').forEach(ggSlider);
+    // Sliders and swipe rows measure their slides (a forced layout of all their cards). Doing that for every one of them at load was
+    // most of the page's main-thread time, so each is set up when it comes near the screen (those far below the first screen wait).
+    const whenNear = (selector, setup) => {
+        const els = document.querySelectorAll(selector);
+        if (!('IntersectionObserver' in window)) { els.forEach(setup); return; }
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+            if (e.isIntersecting) { io.unobserve(e.target); setup(e.target); }
+        }), { rootMargin: '700px 0px' });
+        els.forEach((el) => io.observe(el));
+    };
+    whenNear('[data-gg-snap]', ggSnapDots);
+    whenNear('[data-gg-slider]', ggSlider);
 
     const bar = document.querySelector('[data-gg-sticky]');
     if (bar) {

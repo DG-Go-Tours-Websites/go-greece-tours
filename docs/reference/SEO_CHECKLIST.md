@@ -8,6 +8,23 @@
 - Images: WebP, `srcset`, width/height set (no layout shift), lazy below the fold, hero preloaded, alt text mandatory in admin. Fonts self-hosted, `font-display: swap`, preloaded. About 30 KB gzipped JS and 15 KB CSS (brotli) on public pages. reCAPTCHA loads only when a form is used.
 - Security headers, HTTPS HSTS header when served over HTTPS, `.htaccess` compression and long caching for `/build`.
 
+## Lighthouse on the LIVE site, mobile (2026-12-23, Lighthouse 12, Chrome headless)
+Run straight against https://jubilant-ghostwhite-gnat-76.hostingersite.com/ (the live host answers Lighthouse now; the 403 mentioned below no longer happens). Each page was run 3-4 times; the host is shared, so the performance score moves by about 5 points between runs.
+
+| Page | Before | After (range of the last runs) |
+|---|---|---|
+| `/` | Perf 71-91, A11y 85, Best practices 100, SEO 92 | Perf 89-96, **A11y 100, Best practices 100, SEO 100** |
+| `/packages/mainland-to-island-peloponnese-to-paros-adventures` | Perf 91, A11y 89, BP 100, SEO 92 | Perf 92-96, **A11y 100, BP 100, SEO 100** |
+
+Accessibility, Best practices and SEO are 100 on both pages. **Performance is not reliably 95 or more:** it lands between 89 and 96 (home mostly 90-93, package 92-96). What is left is Total Blocking Time (about 210-400 ms): the first layout of the page (about 250 ms when slowed 4x, partly text re-layout when the web fonts arrive) and the start of Alpine. LCP is 1.1 s (home) and 1.9 s (package, the large hero photo); CLS is 0.
+
+What was fixed:
+- Accessibility: the phone menu button had no name (now "Open menu" / "Close menu"); heading order (hero numbers, "Why choose" items, the tour-type tags, package "Inclusions" and the stats labels were skipping levels); colour contrast (the red of buttons, badges, links and the active tab is now #d42d42, the small gold eyebrow text #85661f, the orange submit buttons use navy text); the carousel dots are 24x24 tap targets (the dot itself is drawn by ::before); the "View Details" link on package cards is 24px high.
+- SEO: "More Info" and "Read more" links read "View Details" / "Read Article" / "Read article" (Lighthouse lists the old wording as not descriptive).
+- Performance: sections below the first screen use `content-visibility: auto` (placeholder heights are the measured real ones in `greece-home.css`; `app.js` puts the page back on a `/#anchor` once they have rendered); Alpine starts in small pieces (header bar, then the hero, then menus, sections, footer and pop-up one task each); sliders and swipe rows are set up when they come within 700px of the screen (`whenNear` in `gg-home.js`; before, every slider forced a layout of all its cards at load); the package page preloads its hero photo; Inter and the two Fraunces weights are preloaded.
+- Not changed: `agentic-browsing` (a new Lighthouse category, 50) is not one of the four scores.
+- Re-run: `npx lighthouse https://jubilant-ghostwhite-gnat-76.hostingersite.com/ --form-factor=mobile` (mobile is the default). The local proxy below does not run the page's JavaScript (cross-origin module scripts), so its performance numbers are too optimistic for anything involving Alpine.
+
 ## Lighthouse (Go Greece Tours, first run 2026-11-30, Lighthouse 12, Chrome headless)
 **Nothing below 90.** Local copy behind `scripts/lighthouse-proxy.mjs`, seeded with the 37 Commons photos.
 
@@ -20,7 +37,7 @@
 
 ** 96 through the proxy (CORS noise for assets linked to `APP_URL`), 100 when tested against `php artisan serve` directly. Home mobile LCP element is the hero sub-heading text; CLS 0.02 (quiz card). The Go Germany history of earlier runs and fixes is below for reference.
 
-**How it was measured.** The live host (Hostinger CDN) answers Lighthouse with `403`, so the live site cannot be audited with it (use PageSpeed Insights or Chrome DevTools on the live site instead). The numbers above are from a local copy behind `scripts/lighthouse-proxy.mjs`, which serves `public/` files directly with brotli and the production cache headers (`php artisan serve` alone is single-threaded and uncompressed: it scored 77 and 86 on mobile purely because of that). Best practices reads 96 if you test through the proxy because assets are linked to `APP_URL` (:8000) and Chrome logs CORS errors; test `php artisan serve` directly for that category, or set `APP_URL=http://127.0.0.1:8001`.
+**How the first run was measured.** The live host (Hostinger CDN) answered Lighthouse with `403` then, so the live site could not be audited with it (use PageSpeed Insights or Chrome DevTools on the live site instead). The numbers above are from a local copy behind `scripts/lighthouse-proxy.mjs`, which serves `public/` files directly with brotli and the production cache headers (`php artisan serve` alone is single-threaded and uncompressed: it scored 77 and 86 on mobile purely because of that). Best practices reads 96 if you test through the proxy because assets are linked to `APP_URL` (:8000) and Chrome logs CORS errors; test `php artisan serve` directly for that category, or set `APP_URL=http://127.0.0.1:8001`.
 ```
 php artisan serve                      # terminal 1
 node scripts/lighthouse-proxy.mjs      # terminal 2 (project root)

@@ -1213,3 +1213,14 @@
     .gg-lg-body-in h2, .gg-lg-body-in h3 { font-size: 25px; line-height: 30px; }
     .gg-lg-body-in ul, .gg-lg-body-in ol, .gg-lg-body-in p { font-size: 18px; line-height: 27px; }
 }
+
+/* Coach Tours page on phones: the four "Why Choose Our Coach Vacations?" cards are a swipe row with the next card peeking in, plus dots. */
+@media (max-width: 767px) {
+    .gg-twhy-in { width: 100%; }
+    .gg-twhy h2 { padding: 0 15px; }
+    .gg-twhy-grid { display: flex; gap: 15px; margin-top: 30px; padding: 0 15px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 15px; scrollbar-width: none; }
+    .gg-twhy-grid::-webkit-scrollbar { display: none; }
+    .gg-twhy-card { flex: 0 0 82%; margin: 0; min-height: 0; scroll-snap-align: start; }
+    .gg-twhy .gg-snap-dots { margin-top: 12px; }
+    .gg-twhy .gg-snap-dots button { background: #00223d; }
+}

@@ -20,7 +20,7 @@
     $consent = e(EnquiryService::consentText());
     $consent = preg_replace('/Terms and Conditions/', '<a href="'.route('terms').'" target="_blank" rel="noopener" class="underline font-bold">Terms and Conditions</a>', $consent, 1);
     $consent = preg_replace('/Privacy Policy/', '<a href="'.route('privacy').'" target="_blank" rel="noopener" class="underline font-bold">Privacy Policy</a>', $consent, 1);
-    $countryOptions = collect(Countries::all())->map(fn ($c, $iso) => "{$c[0]} ({$c[1]})")->all();
+    $countryOptions = collect(Countries::all())->map(fn ($c, $iso) => "{$c[1]} {$c[0]}")->all();
     $submitted = old('form_id') === $formId;
     $compact = ($quiz || $modal) && ! $inNoscript;   // shorter layout: tighter spacing, paired fields, optional request box
 @endphp
@@ -56,7 +56,7 @@
     </div>
     <x-form-field name="email" type="email" label="Email" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="email"/>
 
-    <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} grid-cols-[minmax(0,10rem)_1fr]">
+    <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} grid-cols-[minmax(0,6.5rem)_1fr] sm:grid-cols-[minmax(0,10rem)_1fr]">
         <x-form-field name="phone_country" type="select" label="Country code" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="$countryOptions" :value="'US'" required/>
         <x-form-field name="phone" type="tel" label="Phone" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="tel-national" placeholder="e.g. 555 123 4567"/>
     </div>

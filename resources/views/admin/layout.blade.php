@@ -7,7 +7,7 @@
     <title>@yield('title', 'Admin') | {{ $site['brand_name'] }} admin</title>
     @vite(['resources/css/app.css', 'resources/js/admin.js'])
 </head>
-<body class="bg-gray-100 min-h-screen text-brand-navy" x-data="{ nav: false }">
+<body class="admin-theme bg-brand-sky-light min-h-screen text-brand-navy" x-data="{ nav: false }">
 @php
     $links = [
         ['admin.dashboard', 'Dashboard', 'dashboard'], ['admin.enquiries.index', 'Enquiries', 'inbox'], ['admin.packages.index', 'Packages', 'cube'],
@@ -19,7 +19,7 @@
     $links = array_values(array_filter($links, fn ($l) => $adminUser->canAccessRoute($l[0]) && ! ($adminUser->isEditor() && $l[0] === 'admin.dashboard')));
 @endphp
 <div class="lg:flex min-h-screen">
-    <aside class="lg:w-60 bg-brand-navy text-white lg:min-h-screen shrink-0">
+    <aside class="lg:w-60 bg-brand-blue text-white lg:min-h-screen shrink-0">
         <div class="flex items-center justify-between px-4 py-3">
             <a href="{{ route('admin.dashboard') }}" class="font-display font-extrabold text-lg">{{ $site['brand_name'] }}</a>
             <button type="button" class="lg:hidden p-2" @click="nav = !nav" :aria-expanded="nav"><span class="sr-only">Menu</span><x-icon name="menu" class="w-6 h-6"/></button>
@@ -27,7 +27,7 @@
         <nav class="px-2 pb-4 lg:block" :class="nav ? 'block' : 'hidden'" aria-label="Admin">
             @foreach($links as [$route, $label, $icon])
                 @php $active = request()->routeIs(str_replace(['.index', '.edit', '.show'], '.*', $route)); @endphp
-                <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-sm {{ $active ? 'bg-brand-gold text-brand-navy' : 'hover:bg-white/10' }}" @if($active) aria-current="page" @endif><x-icon :name="$icon" class="w-5 h-5 shrink-0 {{ $active ? '' : 'text-brand-gold' }}"/>{{ $label }}</a>
+                <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-sm {{ $active ? 'bg-brand-red text-white' : 'hover:bg-white/10' }}" @if($active) aria-current="page" @endif><x-icon :name="$icon" class="w-5 h-5 shrink-0 {{ $active ? '' : 'text-brand-gold' }}"/>{{ $label }}</a>
             @endforeach
             <a href="{{ url('/') }}" target="_blank" rel="noopener" class="flex items-center gap-3 px-3 py-2 mt-3 text-sm text-white/80 underline"><x-icon name="globe" class="w-5 h-5 shrink-0"/>View website</a>
             <form method="POST" action="{{ route('admin.logout') }}" class="px-3 mt-2">@csrf

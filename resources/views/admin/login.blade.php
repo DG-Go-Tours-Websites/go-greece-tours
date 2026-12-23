@@ -7,8 +7,8 @@
     <title>Admin login | {{ $site['brand_name'] }}</title>
     @vite(['resources/css/app.css', 'resources/js/passkey.js'])
 </head>
-<body class="min-h-screen bg-brand-navy grid place-items-center p-4">
-    <main class="w-full max-w-sm bg-white rounded-2xl shadow-card p-7 border-t-8 border-brand-gold">
+<body class="admin-theme min-h-screen bg-brand-blue grid place-items-center p-4">
+    <main class="w-full max-w-sm bg-white rounded-2xl shadow-card p-7 border-t-8 border-brand-red">
         <h1 class="text-2xl">{{ $site['brand_name'] }} admin</h1>
         <p class="text-ink-soft mt-1">Sign in to manage the website.</p>
         <form method="POST" action="{{ route('admin.login.submit') }}" class="mt-6 space-y-4">

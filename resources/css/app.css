@@ -306,3 +306,24 @@
 }
 
 input[type="date"] { cursor: pointer; }
+
+/* Admin panel palette: the website's colours (blue header #1847a2, red CTA #e93e50, navy #183448, sky #c7ddec / #f3faff).
+   The neutral grey/slate utilities used across the admin views are remapped to soft blue-greys of the brand palette inside .admin-theme
+   (Tailwind v4 reads these variables at use time, so nothing else in the views has to change). Status colours (green/amber/red) stay semantic. */
+.admin-theme {
+    --color-gray-50: #f3faff;
+    --color-gray-100: #e6f1f8;
+    --color-gray-200: #c7ddec;
+    --color-gray-300: #a9c6db;
+    --color-gray-400: #7f9db3;
+    --color-gray-500: #4a6070;
+    --color-gray-600: #3b5266;
+    --color-gray-700: #2f4468;
+    --color-gray-800: #183448;
+    --color-gray-900: #0f2433;
+    --color-slate-50: #f3faff;
+    --color-slate-100: #e6f1f8;
+    --color-slate-300: #a9c6db;
+    --color-slate-500: #4a6070;
+    --color-slate-700: #2f4468;
+}

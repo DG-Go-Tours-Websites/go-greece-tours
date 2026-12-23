@@ -7,8 +7,8 @@
     <title>Enter your code | {{ $site['brand_name'] }}</title>
     @vite(['resources/css/app.css'])
 </head>
-<body class="min-h-screen bg-brand-navy grid place-items-center p-4">
-    <main class="w-full max-w-sm bg-white rounded-2xl shadow-card p-7 border-t-8 border-brand-gold">
+<body class="admin-theme min-h-screen bg-brand-blue grid place-items-center p-4">
+    <main class="w-full max-w-sm bg-white rounded-2xl shadow-card p-7 border-t-8 border-brand-red">
         <h1 class="text-2xl">Enter your code</h1>
         <p class="text-ink-soft mt-1">Open your authenticator app and type the 6-digit code. Lost your phone? Type one of your recovery codes.</p>
         <form method="POST" action="{{ route('admin.login.code.submit') }}" class="mt-6 space-y-4">

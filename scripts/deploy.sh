@@ -19,10 +19,17 @@ fi
 PHP=/opt/alt/php84/usr/bin/php
 
 echo "== build assets"; npm run build >/dev/null
+REMOTE_TAIL="$PHP \$(which composer) install --no-dev -o -n -q && $PHP artisan migrate --force && $PHP artisan images:import-seed && $PHP artisan optimize >/dev/null && (pkill -f '[l]sphp' || true) && (setsid nohup $PHP artisan source:import < /dev/null >> storage/logs/source-import.log 2>&1 &)"
+if [ "${GGT_UPLOAD:-}" = "1" ]; then
+  # The GitHub repo is private and the server has no GitHub login: upload the working tree (tracked + new files + public/build) as a tar.
+  echo "== upload code + migrate"
+  (git ls-files -co --exclude-standard; find public/build -type f) | sort -u | tar czf - -T - | "${SSH[@]}" "set -e; cd $GGT_REMOTE_APP && tar xzf - && (grep -q alt-php84 public/.htaccess || { printf 'AddHandler application/x-httpd-alt-php84___lsphp .php\n' | cat - public/.htaccess > public/.htaccess.new && mv public/.htaccess.new public/.htaccess; }) && $REMOTE_TAIL"
+else
 if [ -n "$(git status --porcelain)" ]; then git add -A && git commit -q -m "${1:-Update site}
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; fi
 echo "== push"; git push -q origin main
 echo "== upload build + pull + migrate"
 tar czf - public/build | "${SSH[@]}" "set -e; cd $GGT_REMOTE_APP && git pull -q && tar xzf - && $PHP \$(which composer) install --no-dev -o -n -q && $PHP artisan migrate --force && $PHP artisan images:import-seed && $PHP artisan optimize >/dev/null && (pkill -f '[l]sphp' || true) && (setsid nohup $PHP artisan source:import < /dev/null >> storage/logs/source-import.log 2>&1 &)"
+fi
 echo "== live check"; curl -s -o /dev/null -w "%{http_code}\n" "$GGT_URL"

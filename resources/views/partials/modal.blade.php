@@ -3,7 +3,7 @@
 <div id="enquiry-modal" x-data x-show="$store.modal.open" x-cloak @keydown.escape.window="$store.modal.hide()"
      data-title="{{ $pct !== '' ? "Fill out this form, save up to {$pct}% on your trip" : 'Start your adventure: get a free quote' }}"
      data-subtitle="It takes less than a minute. No obligation."
-     class="fixed inset-0 z-[60] flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto"
+     class="fixed inset-0 z-[2000] flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto"
      role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="fixed inset-0 bg-brand-navy-dark/70" @click="$store.modal.hide()" aria-hidden="true"></div>
     <div class="relative bg-white rounded-2xl shadow-card w-full max-w-xl my-0 sm:my-6 border-t-4 sm:border-t-8 border-brand-orange"

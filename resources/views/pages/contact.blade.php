@@ -24,7 +24,7 @@
         <div class="gg-ct-in">
             <div class="gg-ct-info">
                 <h2 class="gg-ct-h">We’re Here to Help You Explore Greece</h2>
-                <p>Have questions about one of our packages or need help with your booking? Our dedicated team of Mediterranean travel experts is here to help you every step of the way.</p>
+                <p>Have questions about one of our packages or need assistance with your booking? Our dedicated team of Mediterranean travel experts is here to help you every step of the way.</p>
                 <h3>Get in Touch with Us</h3>
                 @if(! empty($site['address']))<h4>Head Office</h4><p>{{ $site['address'] }}</p>@endif
                 @if(! empty($site['email']))<h4>Customer Support Email:</h4><p><a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a></p>@endif

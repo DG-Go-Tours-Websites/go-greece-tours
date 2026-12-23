@@ -35,7 +35,7 @@
             <template x-if="!onForm && step">
                 <fieldset :class="touched && 'animate-fade-up'" :key="i">
                     <legend class="gg-quiz-q w-full" x-text="step.question"></legend>
-                    <div x-show="step.type === 'tiles'" class="gg-quiz-tiles" :class="step.options.length !== 4 && 'is-flex'" :style="step.options.length !== 4 ? 'grid-template-columns:repeat(' + Math.min(4, step.options.length) + ',1fr);gap:10px' : ''">
+                    <div x-show="step.type === 'tiles'"><div class="gg-quiz-tiles" :class="step.options.length !== 4 && 'is-flex'" :style="step.options.length !== 4 ? 'grid-template-columns:repeat(' + Math.min(4, step.options.length) + ',1fr);gap:10px' : ''">
                         <template x-for="(o, idx) in step.options" :key="o.label">
                             <button type="button" @click="pick(o.label)" :data-autofocus="idx === 0 ? '' : null" class="gg-quiz-tile" :class="answers[step.key] === o.label && 'is-on'" :aria-pressed="answers[step.key] === o.label">
                                 <img x-show="o.img" :src="o.img" alt="" width="50" height="50">
@@ -44,7 +44,7 @@
                                 <span x-text="o.label"></span>
                             </button>
                         </template>
-                    </div>
+                    </div></div>
                     <div x-show="step.type === 'dropdown'" class="mx-auto mt-3 max-w-md">
                         <label class="sr-only" :for="'q-' + step.key" x-text="step.question"></label>
                         <select :id="'q-' + step.key" class="field-input" x-model="answers[step.key]" @change="$nextTick(() => next())" data-autofocus>

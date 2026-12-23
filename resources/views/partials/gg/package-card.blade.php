@@ -5,7 +5,6 @@
     $fmt = fn ($n) => '$'.number_format((float) $n);
     $grid = $grid ?? false;
     $badge = \App\Support\TripBadges::for($package->slug);
-    if (! $grid) { $badge = array_intersect_key($badge, ['off' => 1]); }
 @endphp
 <article class="gg-card {{ $grid ? 'gg-card--grid' : '' }}">
     <a href="{{ $package->url() }}" class="gg-card-img" tabindex="-1" aria-hidden="true">

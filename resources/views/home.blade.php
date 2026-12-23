@@ -7,6 +7,8 @@
 @php
     $img = fn (string $n) => asset('images/home/'.$n.'.webp');
     $byType = $packages->groupBy(fn ($p) => $p->tourType?->slug);
+    // The packages in each home slider, in the order gogreecetours.com shows them.
+    $homeSlugs = ['self-drive' => ['mainland-to-island-peloponnese-to-paros-adventures','cyclades-santorini-amorgos-paros','discover-epirus-a-scenic-drive-journey','peloponnese-coastal-escape-drive','the-ultimate-crete-drive-experience','historic-greece-road-adventure'],'chauffeur-driven' => ['peloponnese-seaside-discovery-beaches-villages-and-heritage','private-journey-to-delphi-and-meteora','ancient-mainland-greece-zakynthos-a-private-journey','private-driver-journey-through-the-peloponnese-coast','peloponnes-to-paros-chauffeur-tour','secret-cyclades-santorini-to-paros'],'coach-tours' => ['greece-from-north-to-crete-a-15-day-cultural-journeyancient-dion-and-thessaloniki','essence-of-the-greek-islands','greeces-ancient-treasures-athens-meteora-and-the-peloponnese','curated-greece-heritage-coasts','timeless-italy-and-greece','greek-heritage-corfu-island-escape']];
     $inclusions = [
         'self-drive' => ['Rental Car', 'Flexible Pace', '3-4 Star Hotels', 'Curated Activities'],
         'chauffeur-driven' => ['Private Driver', 'Flexible Pace', '3-4 Star Hotels', 'Curated Activities'],
@@ -99,7 +101,11 @@
 
     {{-- Package sliders --}}
     @foreach($rows as $n => [$slug, $title, $tag, $sidePhoto, $sideIcon, $cls, $rev])
-        @php $list = ($byType[$slug] ?? collect())->take(10); @endphp
+        @php
+            $order = $homeSlugs[$slug] ?? [];
+            $list = collect($order)->map(fn ($s) => $packages->firstWhere('slug', $s))->filter()->values();
+            if ($list->isEmpty()) { $list = ($byType[$slug] ?? collect())->take(6); }
+        @endphp
         @continue($list->isEmpty())
         <section class="{{ $cls }} gg-sec" aria-labelledby="pk-{{ $slug }}">
             <div class="gg-wrap gg-pk-in">

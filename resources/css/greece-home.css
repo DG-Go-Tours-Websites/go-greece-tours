@@ -170,7 +170,7 @@
 .gg-way hr { width: 100%; height: 1px; margin: 10px 0 0; border: 0; background: #c5d9e7; }
 .gg-way-body > p { margin: 0 0 14.4px; font: 400 16px/24px var(--gg-sans); color: #313842; }
 .gg-way-cta { margin-top: auto; display: flex; align-items: center; gap: 10px; }
-.gg-way-cta .gg-btn { width: 216px; min-height: 62px; }
+.gg-way-cta .gg-btn { width: 216px; }
 .gg-way-cta a.more { flex: 1; text-align: center; font: 700 16px/16px var(--gg-sans); color: #ed4054; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- why choose ---------- */
@@ -736,7 +736,7 @@
 .gg-pk-h2 { margin: 0 0 70px; text-align: center; font: 400 60px/1.05 var(--gg-sans); text-transform: uppercase; color: #1f2d3d; }
 .gg-pk-h2 span { display: block; font-size: 36px; }
 .gg-pk-tabs { display: flex; gap: 5px; margin-bottom: 50px; }
-.gg-pk-tabs button { position: relative; flex: 1 1 auto; padding: 22px 18px; border: 0; background: #002340; color: #fff; font: 400 16px/22px var(--gg-sans); text-transform: uppercase; cursor: pointer; }
+.gg-pk-tabs button { position: relative; flex: 1 1 auto; padding: 16px 18px; border: 0; background: #002340; color: #fff; font: 400 16px/22px var(--gg-sans); text-transform: uppercase; cursor: pointer; }
 .gg-pk-tabs button.is-on { background: #e83f50; }
 .gg-pk-tabs button.is-on::after { content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 12px solid transparent; border-top-color: #e83f50; border-bottom: 0; }
 .gg-pk-h3 { margin: 0 0 40px; font: 400 40px/1.2 var(--gg-sans); color: #183448; }

@@ -1229,3 +1229,25 @@
     .gg-twhy .gg-snap-dots { margin-top: 12px; }
     .gg-twhy .gg-snap-dots button { background: #00223d; }
 }
+
+/* Packages page (/packages): filter bar and card grid under the shared photo hero */
+.gg-thero--pkgs { min-height: 616px; }
+.gg-thero--pkgs .gg-thero-in { padding-top: 60px; }
+.gg-thero--pkgs .gg-faq-h1 { font-weight: 700; }
+.gg-thero--pkgs .gg-faq-sub { max-width: 760px; }
+.gg-pkf { padding: 50px 0 0; background: #fff; }
+.gg-pkf-in { display: grid; grid-template-columns: 1fr 1fr auto; gap: 20px; align-items: end; width: min(100% - 150px, 1290px); margin-inline: auto; padding: 24px 30px; background: #f1faff; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, .12); }
+.gg-pkf-field label { display: block; margin-bottom: 6px; font: 700 16px/24px var(--gg-sans); color: #183448; }
+.gg-pkf-field .field-input { width: 100%; }
+.gg-pkf-actions { display: flex; gap: 10px; }
+.gg-pkf-count { width: min(100% - 150px, 1290px); margin: 24px auto 0; font: 400 18px/27px var(--gg-sans); color: #183448; }
+.gg-tgrid--pkgs { padding-top: 24px; padding-bottom: 80px; }
+.gg-pkf-empty { width: min(100% - 40px, 700px); margin: 20px auto 0; padding: 40px 20px; text-align: center; background: #f1faff; border-radius: 8px; font: 400 18px/27px var(--gg-sans); color: #183448; }
+@media (max-width: 1100px) { .gg-pkf-in, .gg-pkf-count { width: calc(100% - 60px); } }
+@media (max-width: 767px) {
+    .gg-pkf { padding-top: 30px; }
+    .gg-pkf-in { grid-template-columns: 1fr; gap: 14px; width: calc(100% - 40px); padding: 18px; }
+    .gg-pkf-actions .btn { flex: 1; }
+    .gg-pkf-count { width: calc(100% - 40px); margin-top: 18px; font-size: 16px; }
+    .gg-tgrid--pkgs { padding-bottom: 50px; }
+}

@@ -193,7 +193,7 @@
     @if($related->isNotEmpty())
     <section class="gg-pk-more" aria-labelledby="pk-more">
         <h2 id="pk-more">You Might Also Like</h2>
-        <p>More {{ strtolower($package->tourType?->name ?? '') }} trips to explore.</p>
+        <p>More {{ $package->tourType?->name ?? '' }} packages to explore.</p>
         <div class="gg-tgrid-in">
             @foreach($related as $other)@include('partials.gg.package-card', ['package' => $other, 'grid' => true])@endforeach
         </div>

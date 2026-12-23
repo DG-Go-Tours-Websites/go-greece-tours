@@ -760,6 +760,11 @@
 .gg-pk-enq-card { width: min(100% - 40px, 1290px); margin: 0 auto; padding: 100px 20px 90px; background: #fff; text-align: center; }
 .gg-pk-enq-card h2 { margin: 0; font: 400 52px/1.2 var(--gg-sans); text-transform: uppercase; color: #183448; }
 .gg-pk-enq-card > p { margin: 10px 0 36px; font: 400 20px/1.4 var(--gg-sans); color: #183448; }
+.gg-pk-more { padding: 90px 0 20px; background: #fff; text-align: center; }
+.gg-pk-more h2 { margin: 0; font: 400 44px/1.2 var(--gg-sans); text-transform: uppercase; color: #183448; }
+.gg-pk-more > p { margin: 10px 0 40px; font: 400 20px/1.4 var(--gg-sans); color: #183448; }
+.gg-pk-more .gg-tgrid-in { text-align: left; }
+@media (max-width: 767px) { .gg-pk-more { padding: 60px 0 10px; } .gg-pk-more h2 { font-size: 30px; padding-inline: 20px; } .gg-pk-more > p { font-size: 16px; margin-bottom: 28px; padding-inline: 20px; } }
 .gg-pk-enq-form { max-width: 640px; margin: 0 auto; text-align: left; }
 .gg-pk-enq-form button[type=submit] { width: 100%; background: #ea9216; border-radius: 0; text-transform: uppercase; color: #fff; }
 @media (max-width: 900px) {

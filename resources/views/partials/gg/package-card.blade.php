@@ -1,7 +1,7 @@
 {{-- Package card of the home sliders and (with $grid) of the tour-type page grids (gogreecetours.com): photo, "Custom built itinerary", title (+ price), inclusions, More Info, Get Free Quote. --}}
 @php
     $cover = $package->coverPath();
-    $inc = $inclusions[$package->tourType?->slug] ?? ['Rental Car', 'Flexible Pace', '3-4 Star Hotels', 'Curated Activities'];
+    $inc = ($inclusions ?? [])[$package->tourType?->slug] ?? ['Rental Car', 'Flexible Pace', '3-4 Star Hotels', 'Curated Activities'];
     $fmt = fn ($n) => '$'.number_format((float) $n);
     $grid = $grid ?? false;
     $badge = \App\Support\TripBadges::for($package->slug);

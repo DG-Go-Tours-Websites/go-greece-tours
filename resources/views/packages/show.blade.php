@@ -190,6 +190,16 @@
         </div>
     </section>
 
+    @if($related->isNotEmpty())
+    <section class="gg-pk-more" aria-labelledby="pk-more">
+        <h2 id="pk-more">You Might Also Like</h2>
+        <p>More {{ strtolower($package->tourType?->name ?? '') }} trips to explore.</p>
+        <div class="gg-tgrid-in">
+            @foreach($related as $other)@include('partials.gg.package-card', ['package' => $other, 'grid' => true])@endforeach
+        </div>
+    </section>
+    @endif
+
     @include('partials.gg.reviews')
     @include('partials.gg.payments')
     @include('partials.gg.partners')

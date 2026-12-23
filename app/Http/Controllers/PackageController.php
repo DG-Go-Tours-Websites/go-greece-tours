@@ -55,8 +55,10 @@ class PackageController extends Controller
         return view('packages.show', [
             'package' => $package,
             'testimonials' => \App\Models\Testimonial::forPage(), 'posts' => \App\Models\Post::published()->take(6)->get(),
+            // "You Might Also Like": other published packages of the same tour type (a Self Drive page shows Self Drive trips), same main destination first.
             'related' => Package::published()->where('id', '!=', $package->id)->where('tour_type_id', $package->tour_type_id)
-                ->where('region', $package->region)->with(['tourType', 'destination', 'images'])->take(3)->get(),
+                ->with(['tourType', 'destination', 'images'])->get()
+                ->sortBy(fn ($p) => $p->destination_id === $package->destination_id ? 0 : 1)->values()->take(3),
             'seo' => Seo::make($package->seo_title ?: $package->title, $package->meta_description ?: $package->summary, [
                 'image' => $package->og_image ?: $package->coverPath(), 'noindex' => $package->noindex, 'type' => 'article',
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Packages', 'url' => route('packages.index')], ['name' => $package->title, 'url' => $package->url()]],

@@ -15,7 +15,7 @@ $pay = [
             <p>Planning a group trip should be fun, not stressful. Our easy-to-use payment system eliminates the hassle of chasing down payments from your group, making booking smooth and simple.</p>
             <button type="button" class="gg-btn gg-btn-275" @click="$store.modal.show()">Get Quote Now!</button>
         </div>
-        <div class="gg-pay-r">
+        <div class="gg-pay-r" data-gg-snap>
             @foreach($pay as $k => [$t, $d, $ic])
                 <div class="gg-pay-card {{ $k === 0 ? 'is-blue' : '' }}"><img src="{{ $img($ic) }}" alt="" width="56" height="56" loading="lazy"><h3>{{ $t }}</h3><p>{{ $d }}</p></div>
             @endforeach

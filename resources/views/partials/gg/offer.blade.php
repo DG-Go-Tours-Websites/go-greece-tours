@@ -1,6 +1,6 @@
 @php $img = fn (string $n) => asset('images/home/'.$n.'.webp'); @endphp
 {{-- Special offers --}}
-<section class="gg-sec" aria-labelledby="offer-title">
+<section class="gg-sec gg-offer" aria-labelledby="offer-title">
     <div class="gg-wrap">
         <div class="gg-offer-box">
             <div class="gg-offer-img" style="background-image:url('{{ asset('images/home/offer.webp') }}')"><img src="{{ $img('offer-badge') }}" alt="" width="160" height="160"></div>

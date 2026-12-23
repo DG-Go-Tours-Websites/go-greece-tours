@@ -14,6 +14,11 @@
         ['Stress-Free Travel', 'We handle every detail from flights to activities so you can relax and enjoy the trip.'],
         ['A Personal Touch', 'Every traveler is unique, and we tailor each trip to fit your needs.'],
     ];
+    $cardsPhone = [
+        'Whether you seek independence, luxury, or group fun, we create personalized tours for you.',
+        'From flights to activities, we handle all the details so you can fully enjoy your journey.',
+        'Every traveler is unique, and we go the extra mile to make sure your trip is just for you.',
+    ];
     $promises = ['items' => [
         ['', 'Greece, Your Way', 'Exceptional quality, comfort, and clear pricing across all our tailored itineraries.'],
         ['', 'Seamless Adventures', 'We handle the planning for a flawlessly crafted, stress-free Greek getaway.'],
@@ -34,7 +39,7 @@
         </div>
     </section>
 
-    @include('landing.sections.features', ['s' => $promises])
+    @include('landing.sections.features', ['s' => $promises, 'about' => true])
 
     <section class="gg-ab-story" aria-labelledby="ab-story-title">
         <div class="gg-ab-story-in">
@@ -48,16 +53,16 @@
     </section>
 
     <section class="gg-ab-apart" aria-labelledby="ab-apart-title">
-        <div class="gg-ab-apart-in">
+        <div class="gg-ab-apart-in" data-gg-snap>
             <div class="gg-ab-apart-img">
                 @if($apart)<x-picture :path="$apart->path" sizes="360px" alt=""/>@endif
                 <h2 id="ab-apart-title">What Sets Us Apart</h2>
             </div>
-            @foreach($cards as [$title, $text])
+            @foreach($cards as $k => [$title, $text])
                 <div class="gg-ab-apart-card">
                     <div>
                         <h3>{{ $title }}</h3>
-                        <p>{{ $text }}</p>
+                        <p class="gg-ab-md">{{ $text }}</p><p class="gg-ab-mm">{{ $cardsPhone[$k] }}</p>
                         <button type="button" @click="$store.modal.show()">Get a Quote</button>
                     </div>
                 </div>

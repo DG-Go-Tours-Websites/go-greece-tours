@@ -90,9 +90,15 @@ class PageController extends Controller
         return $this->render('contact', 'pages.contact', 'contact', ['testimonials' => Testimonial::forPage(), 'posts' => \App\Models\Post::published()->take(6)->get()]);
     }
 
-    public function terms() { return $this->render('terms', 'pages.legal', 'terms'); }
+    public function terms() { return $this->render('terms', 'pages.legal', 'terms', $this->legalExtra()); }
 
-    public function privacy() { return $this->render('privacy', 'pages.legal', 'privacy'); }
+    public function privacy() { return $this->render('privacy', 'pages.legal', 'privacy', $this->legalExtra()); }
+
+    /** Reviews and articles for the shared sections under the Terms and Privacy text. */
+    private function legalExtra(): array
+    {
+        return ['testimonials' => Testimonial::forPage(), 'posts' => \App\Models\Post::published()->take(6)->get()];
+    }
 
     public function credits()
     {

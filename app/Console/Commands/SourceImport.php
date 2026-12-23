@@ -300,6 +300,7 @@ class SourceImport extends Command
         foreach (['hero-image-20-scaled', 'Our-Story-Your-Adventure', 'What-Sets-Us-Apart-2', 'Our-Story-2'] as $stem) { // photos of /about
             $this->image('src:2026/03/'.$stem.'.webp', 'About Us');
         }
+        $this->image('src:2025/10/hero-image-40-scaled.webp', 'Terms and Privacy'); // hero photo of /terms-and-conditions and /privacy-policy
         foreach ($this->json('page-content.json')['pages'] as $p) {
             if (in_array($p['slug'], self::SKIP, true)) {
                 continue;

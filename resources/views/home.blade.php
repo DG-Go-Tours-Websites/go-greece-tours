@@ -105,9 +105,12 @@
             $order = $homeSlugs[$slug] ?? [];
             $list = collect($order)->map(fn ($s) => $packages->firstWhere('slug', $s))->filter()->values();
             if ($list->isEmpty()) { $list = ($byType[$slug] ?? collect())->take(6); }
+            $sliderCount = $list->count();
+            // Phones page through every package of the type (3 a page, Coach 6); the desktop slider shows only the featured ones.
+            $list = $list->concat(($byType[$slug] ?? collect())->reject(fn ($p) => $list->contains('id', $p->id))->values());
         @endphp
         @continue($list->isEmpty())
-        <section class="{{ $cls }} gg-sec" aria-labelledby="pk-{{ $slug }}">
+        <section class="{{ $cls }} gg-sec" data-row="{{ $slug }}" aria-labelledby="pk-{{ $slug }}">
             <div class="gg-wrap gg-pk-in">
                 @if($n === 0)
                     <h2 class="gg-h2" id="pk-{{ $slug }}">Top All-Inclusive Tours You’ll Love</h2>
@@ -121,8 +124,8 @@
                     </a>
                     <div class="gg-car" data-gg-slider data-per="2" data-gap="30">
                         <div class="gg-car-vp" data-gg-vp>
-                            <div class="gg-car-track" data-gg-track>
-                                @foreach($list as $package)<div class="gg-car-slide">@include('partials.gg.package-card', ['package' => $package])</div>@endforeach
+                            <div class="gg-car-track" data-gg-track data-gg-pages="{{ $slug === 'coach-tours' ? 6 : 3 }}">
+                                @foreach($list as $k => $package)<div class="gg-car-slide{{ $k >= $sliderCount ? ' gg-m-only' : '' }}">@include('partials.gg.package-card', ['package' => $package])</div>@endforeach
                             </div>
                         </div>
                         <button type="button" class="gg-car-btn prev" data-gg-prev aria-label="Previous"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 2L4 20l16 18"/></svg></button>

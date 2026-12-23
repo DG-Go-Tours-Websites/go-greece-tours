@@ -386,7 +386,7 @@
     .gg-quiz-chips { flex-wrap: wrap; row-gap: 8px; }
     .gg-why-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 30px; }
     .gg-why-l { padding: 60px 20px; }
-    .gg-stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .gg-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gg-stats h3, .gg-offer-txt h3 { font-size: 30px; line-height: 36px; }
     .gg-rev-head { flex-direction: column; align-items: flex-start; }
     .gg-pay-r { grid-template-columns: 1fr; }
@@ -809,3 +809,407 @@
 .gg-pk-map { text-align: center; }
 .gg-pk-map picture, .gg-pk-map img { display: inline-block; max-width: min(100%, 765px); height: auto; }
 @media (max-width: 900px) { .gg-pk-acc .gg-pk-hl-body { padding-top: 24px; } }
+
+/* ---- Phones (<= 767px): home page laid out like gogreecetours.com on a 390px screen. Measured 2026-12-23. ---- */
+@media (max-width: 767px) {
+    html, body { overflow-x: hidden; }
+    .gg-wrap { width: calc(100% - 30px); }
+    .gg-sec { padding: 40px 0; }
+    .gg-h2 { font-size: 25px; line-height: 27.5px; text-align: center; }
+    .gg-lead { font-size: 14px; line-height: 21px; text-align: center; margin-bottom: 0; }
+    .gg-eyebrow { justify-content: center; }
+    .gg-btn { font-size: 22px; }
+
+    /* header: square outlined menu button like the source */
+    .gg-mobile-btn { width: 46px; height: 46px; padding: 0; justify-content: center; border-radius: 3px; border-width: 2px; }
+    .gg-mobile-btn span { display: none; }
+    .gg-mobile-btn svg { width: 36px; height: 36px; }
+
+    /* hero: text, survey card, then the four numbers */
+    .gg-hero { margin-top: 0; padding: 0 15px; min-height: 0; justify-content: flex-start; }
+    .gg-hero-in { flex-direction: column; align-items: stretch; gap: 20px; min-height: 0; margin: 0; padding: 78px 0 0; }
+    .gg-hero-col { display: contents; }
+    .gg-hero-col:first-child { top: 0; }
+    .gg-hero-col > .gg-eyebrow { order: 1; margin: 0; font-size: 12.5px; }
+    .gg-hero h1 { order: 2; font-size: 38px; line-height: 39.52px; letter-spacing: -.38px; text-align: center; }
+    .gg-hero-lead { order: 3; margin: 0; font-size: 14px; line-height: 21px; text-align: center; }
+    .gg-hero .gg-quiz { order: 4; margin-top: 0; }
+    .gg-hero-rule { order: 5; display: flex; height: 1px; margin: 0; }
+    .gg-hero-stats { order: 6; display: flex; padding: 0 0 20px; }
+    .gg-hero-stats > div { flex: 1; width: auto; gap: 8px; align-items: center; text-align: center; }
+    .gg-hero-stats h3 { font-size: 30px; line-height: 36px; }
+    .gg-hero-stats p { font-size: 12px; line-height: 18px; letter-spacing: .6px; text-align: center; }
+    .gg-quiz { padding: 25px 0; border-radius: 20px; }
+    .gg-quiz-body, .gg-quiz-sub { padding: 0 45px; }
+    .gg-quiz-q { font-size: 22px; line-height: 28px; }
+    .gg-quiz-tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+    .gg-quiz-tile { height: 130px; }
+    .gg-quiz-chips { display: none; }
+    .gg-ticker { height: 39px; }
+
+    /* explore */
+    .gg-explore-in { gap: 15px; }
+    .gg-explore-img { height: 260px; border-radius: 30px; }
+    .gg-explore-txt { padding: 0; gap: 12px; align-items: center; text-align: center; }
+    .gg-explore-txt .gg-eyebrow { margin-bottom: 0; }
+    .gg-explore-txt .gg-btn { margin-top: 6px; }
+
+    /* special offers are not shown on phones on the source */
+    .gg-offer { display: none; }
+
+    /* three ways: swipe row */
+    .gg-ways-in { gap: 12px; }
+    .gg-ways-in .gg-eyebrow { margin-bottom: 0; }
+    .gg-ways-in .gg-lead { padding: 0; font-size: 14px; line-height: 16.8px; }
+    .gg-ways-grid { display: flex; gap: 15px; margin-top: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 22px; -webkit-overflow-scrolling: touch; }
+    .gg-way { flex: 0 0 calc(100% - 25px); scroll-snap-align: start; }
+    .gg-way-img { height: 140px; }
+    .gg-way-img img { top: 80px; right: 20px; width: 75px; height: 75px; }
+    .gg-way-body { gap: 14px; padding: 20px 15px; }
+    .gg-way h3 { font-size: 24px; line-height: 28.8px; }
+    .gg-way-it { font-size: 18px; line-height: 27px; }
+    .gg-way-body > p { font-size: 14px; line-height: 20px; margin: 0; }
+    .gg-way-cta .gg-btn { width: 130px; min-height: 36px; padding: 8px 10px; font-size: 16px; }
+    .gg-way-cta a.more { flex: none; margin-left: 10px; }
+
+    /* why choose: one benefit at a time, swipe */
+    .gg-why { min-height: 0; }
+    .gg-why-l { padding: 40px 15px 30px; text-align: center; }
+    .gg-why-l h3 { max-width: none; font-size: 28px; line-height: 33.6px; text-align: center; }
+    .gg-why-grid { display: flex; gap: 15px; height: auto; margin: 20px -15px 0; padding: 0 15px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 15px; scrollbar-width: none; }
+    .gg-why-grid::-webkit-scrollbar { display: none; }
+    .gg-why-item { flex: 0 0 82%; scroll-snap-align: start; flex-direction: column; justify-content: flex-start; padding: 26px 18px 28px; gap: 14px; text-align: center; border: 1px solid rgba(255, 255, 255, .3); border-radius: 14px; background: rgba(255, 255, 255, .06); }
+    .gg-why-item img { width: 100px; height: 100px; }
+    .gg-why-item h4 { margin: 0; }
+    .gg-why-item p { max-width: 290px; }
+    .gg-why-r { display: none; }
+
+    /* package rows: banner, then the cards stacked (first three, coach all six) */
+    .gg-pk { padding: 40px 0; }
+    .gg-pk-in { gap: 14px; }
+    .gg-pk-in > p { max-width: none; }
+    .gg-pk-row, .gg-pk-row.is-rev { gap: 20px; margin-top: 10px; }
+    .gg-pk-side { flex: none; min-height: 0; height: 232px; padding: 20px; justify-content: center; }
+    .gg-pk-side img { width: 69px; margin-bottom: 8px; }
+    .gg-pk-side h3 { margin: 0 0 8px; font-size: 25px; line-height: 27.5px; }
+    .gg-pk-side h5 { font-size: 18px; line-height: 20px; }
+    .gg-pk .gg-car { padding: 0; }
+    .gg-pk .gg-car-vp { padding: 0; overflow: visible; }
+    .gg-pk .gg-car-track { display: block; transform: none !important; transition: none; }
+    .gg-pk .gg-car-slide { width: 100% !important; margin: 0 0 20px; }
+    .gg-pk .gg-car-btn, .gg-pk .gg-car-dots { display: none; }
+    .gg-pk-row .gg-car-slide:nth-child(n+4) { display: none; }
+    [data-row="coach-tours"] .gg-pk-row .gg-car-slide:nth-child(n+4) { display: block; }
+    .gg-card { width: 100%; }
+    .gg-card-img { height: 150px; }
+    .gg-card-pill { top: 100%; left: 20px; bottom: auto; right: auto; margin-top: 12px; padding: 0; background: none; color: #183448; font: 400 12px/18px var(--gg-sans); text-transform: uppercase; }
+    .gg-card-body { padding: 44px 20px 30px; gap: 0; }
+    .gg-card-it, .gg-card-rev, .gg-card-body h6, .gg-card-body ul { display: none; }
+    .gg-card-title a { font-size: 16px; line-height: 22.4px; }
+    .gg-card-price b { font-size: 24px; line-height: 28px; }
+    .gg-card .gg-btn { width: 100%; min-height: 44px; padding: 10px; font-size: 14px; text-transform: uppercase; margin-top: 14px; }
+}
+
+@media (max-width: 767px) {
+    /* stats band */
+    .gg-stats { padding: 50px 0; background-attachment: scroll; }
+    .gg-stats-in { gap: 14px; }
+    .gg-stats img { width: 70px; height: auto; }
+    .gg-stats h3 { margin: 6px 0; font-size: 25px; line-height: 30px; }
+    .gg-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: 100%; max-width: 330px; padding: 0; }
+    .gg-stats-box { padding: 12px 8px; border-radius: 20px; }
+    .gg-stats-box h2 { font-size: 30px; line-height: 36px; }
+    .gg-stats-box h6 { margin-top: 4px; font-size: 16px; line-height: 19px; text-align: center; }
+
+    /* reviews: swipe row */
+    .gg-rev-head { flex-direction: column; align-items: stretch; padding: 0; }
+    .gg-rev-head > div:first-child { padding: 0; }
+    .gg-rev-head p { font-size: 14px; line-height: 21px; }
+    .gg-rev-badge { width: 100%; margin: 14px 0 0; }
+    .gg-rev-row { margin-top: 20px; padding: 0 !important; }
+    .gg-rev-card { min-height: 0; padding: 0 20px; }
+    .gg-rev-card > div { padding: 20px 0; }
+    .gg-rev-card p { margin-top: 20px; font-size: 14px; line-height: 20px; }
+
+    /* payments */
+    .gg-pay-in { gap: 20px; }
+    .gg-pay-l { padding: 0; gap: 12px; }
+    .gg-pay-l h3 { max-width: none; font-size: 25px; line-height: 27.5px; }
+    .gg-pay-l p { max-width: none; font-size: 14px; line-height: 16.8px; margin: 0; }
+    .gg-pay-r { display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+    .gg-pay-card { flex: 0 0 calc(100% - 50px); margin: 0; padding: 20px; scroll-snap-align: start; }
+    .gg-pay-card h3 { margin-top: 16px; }
+    .gg-pay-card p { margin-top: 10px; font-size: 14px; line-height: 20px; }
+
+    /* gallery */
+    .gg-gal-head { padding: 30px 15px 20px; gap: 10px; align-items: center; text-align: center; }
+    .gg-gal-head h3 { font-size: 25px; line-height: 27.5px; text-align: center; }
+    .gg-gal-head p { font-size: 14px; line-height: 16.8px; margin: 0; text-align: center; }
+    .gg-gal-track img { width: 300px; height: 300px; }
+
+    /* partners */
+    .gg-partners { padding: 40px 20px; gap: 10px; align-items: flex-start; }
+    .gg-partners h3 { font-size: 30px; line-height: 36px; }
+    .gg-marquee { margin-top: 20px; }
+
+    /* articles */
+    .gg-art-in { gap: 14px; align-items: stretch; padding: 0 5px; }
+    .gg-art-in h3 { font-size: 25px; line-height: 27.5px; text-align: center; }
+    .gg-art-grid { display: flex; gap: 15px; margin-top: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+    .gg-art { flex: 0 0 calc(100% - 20px); scroll-snap-align: start; }
+    .gg-art-img { height: 195px; }
+    .gg-art-body { padding: 20px; gap: 14px; }
+    .gg-art-meta { font-size: 13px; }
+}
+
+@media (max-width: 767px) {
+    .gg-header { padding: 0 10px; }
+    .gg-header-in, .gg-header.is-scrolled .gg-header-in { padding: 5px 0 10px; }
+    .gg-pk-side h3 { max-width: 270px; }
+    .gg-logo img, .gg-header.is-scrolled .gg-logo img { width: 56px; height: 55px; }
+    .gg-header.is-scrolled .gg-logo { min-height: 0; }
+    .gg-mobile-btn { margin: 4px 6px 0 auto; }
+    .gg-why { grid-template-columns: minmax(0, 1fr); }
+    .gg-mcta { height: 80px; }
+    .gg-mcta-btn { width: 258px; min-height: 50px; padding: 0 15px; font-size: 18px; }
+    .gg-mcta-call { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: #35605f; color: #fff; }
+}
+
+@media (max-width: 767px) {
+    #stats-title { margin: 6px 0 !important; font-size: 25px !important; line-height: 30px !important; }
+    .gg-stats-box h3 { width: auto; max-width: none; font-size: 30px !important; line-height: 36px !important; }
+    #rev-title { margin: 0 0 10px !important; font-size: 25px !important; line-height: 27.5px !important; }
+    #pay-title { max-width: none !important; font-size: 25px !important; line-height: 27.5px !important; }
+    #gal-title { font-size: 25px !important; line-height: 27.5px !important; text-align: center; }
+    #partners-title { font-size: 30px !important; line-height: 36px !important; }
+    #art-title { font-size: 25px !important; line-height: 27.5px !important; text-align: center; }
+    .gg-partners > img { align-self: flex-start; }
+}
+
+/* Home package rows: the package page also defines .gg-pk, so these rows set their own background and padding. */
+.gg-pk[data-row] { padding: 90px 0; background: var(--gg-grey); }
+.gg-pk.is-white[data-row] { background: #fff; }
+@media (max-width: 767px) { .gg-pk[data-row] { padding: 40px 0; } }
+
+@media (max-width: 767px) {
+    .gg-mobile-btn { width: 34px; height: 34px; margin: 18px 12px 0 auto; border-width: 1px; border-radius: 2px; }
+    .gg-mobile-btn svg { width: 28px; height: 28px; stroke-width: 1.3; }
+    .gg-quiz-head { display: none; }
+    .gg-partners { align-items: center; text-align: center; }
+    .gg-partners > img { align-self: center; }
+    .gg-foot-quote { padding: 50px 15px 40px; }
+    .gg-foot-quote h3 { margin: 0; font-size: 18px; line-height: 27px; }
+    .gg-foot-quote .gg-btn { margin-top: 26px; }
+    .gg-foot-quote h4 { margin-top: 22px; font-size: 16px; line-height: 24px; }
+    .gg-foot-quote .ph { margin-top: 18px; font-size: 28px; line-height: 34px; }
+    .gg-foot-main { padding: 35px 0; }
+    .gg-foot-main .gg-wrap { width: calc(100% - 40px); }
+    .gg-foot-grid { flex-wrap: wrap; gap: 0; margin-top: 20px; }
+    .gg-foot-grid > div { padding: 10px 0; }
+    .gg-foot-grid .c1, .gg-foot-grid .c4 { flex: 1 1 100%; }
+    .gg-foot-grid .c2, .gg-foot-grid .c3 { flex: 0 0 50%; }
+    .gg-foot-ct h5 { font-size: 18px; line-height: 27px; }
+    .gg-foot-ct a, .gg-foot-ct p { margin-left: 30px; font-size: 14px; line-height: 20px; }
+    .gg-foot-grid h4 { font-size: 16px; line-height: 20px; margin-bottom: 8px; }
+    .gg-foot-grid li a { font-size: 14px; line-height: 20px; }
+    .gg-foot-grid .c4 p { font-size: 14px; line-height: 20px; }
+    .gg-foot-bar p { font-size: 14px; line-height: 20px; }
+}
+
+.gg-snap-dots { display: none; }
+@media (max-width: 767px) {
+    .gg-snap-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+    .gg-snap-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #fff; opacity: .35; }
+    .gg-snap-dots button.is-on { opacity: 1; }
+}
+
+.gg-m-only { display: none; }
+.gg-pages { display: none; }
+@media (max-width: 767px) {
+    .gg-pk .gg-car-slide.gg-m-only { display: block; }
+    .gg-pages { display: flex; align-items: center; justify-content: center; gap: 6px; margin: -6px 0 0; padding: 0 0 4px; }
+    .gg-pages button { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: none; font: 600 16px/24px var(--gg-sans); color: #cc3366; cursor: pointer; }
+    .gg-pages button.is-on { border-color: #183448; background: #183448; color: #fff; cursor: default; }
+    .gg-pages .gg-pages-arrow { color: #183448; }
+    .gg-pages .gg-pages-arrow:disabled { opacity: .3; cursor: default; }
+}
+
+/* Phones: "What Our Explorers Say" is a swipe carousel with the next card peeking in from the right. */
+@media (max-width: 767px) {
+    .gg-rev-head h2, #rev-title { text-align: center; }
+    .gg-rev-head p { text-align: center; }
+    .gg-rev-row { overflow: hidden; margin-left: -15px; margin-right: -15px; padding: 0 15px !important; }
+    .gg-rev-row [data-gg-vp] { overflow: visible !important; }
+    .gg-rev-row .gg-car-slide { width: 82% !important; }
+}
+
+/* Phones: the "4.9 Excellent Rated" box: big gold number, a divider, then stars, label and review count. */
+@media (max-width: 767px) {
+    .gg-rev-badge { height: auto; min-height: 98px; margin-top: 16px; padding: 16px 20px; gap: 18px; border-radius: 10px; box-shadow: 0 6px 16px -8px rgba(24, 71, 162, .6); }
+    .gg-rev-badge b { margin: 0; padding-right: 18px; border-right: 1px solid rgba(255, 255, 255, .3); font-size: 46px; line-height: 56px; }
+    .gg-rev-badge span { text-align: left; }
+    .gg-rev-badge .st { font-size: 16px; line-height: 20px; letter-spacing: 3px; color: #ffca3a; }
+    .gg-rev-badge .t { margin-top: 2px; font-size: 18px; line-height: 24px; }
+    .gg-rev-badge .s { font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, .8); }
+}
+
+/* Phones: Stress-Free Payments: centred text, no button, the four cards as a swipe row with the next one peeking in. */
+@media (max-width: 767px) {
+    .gg-pay-l { align-items: center; text-align: center; }
+    #pay-title, .gg-pay-l p { text-align: center; }
+    .gg-pay-l .gg-btn { display: none; }
+    .gg-pay-r { margin: 0 -15px; padding: 0 15px 4px; gap: 15px; scroll-padding: 0 15px; scrollbar-width: none; }
+    .gg-pay-r::-webkit-scrollbar { display: none; }
+    .gg-pay-card { flex: 0 0 82%; }
+    .gg-pay .gg-snap-dots button { background: var(--gg-blue); }
+}
+
+/* Self Drive page on phones: the four-promise strip under the hero is hidden (the source keeps it on desktop only). */
+@media (max-width: 767px) {
+    .gg-ts--no-phone { display: none; }
+}
+
+/* Self Drive page on phones: the "Your Greece, Your Way" intro text block is centred. */
+@media (max-width: 767px) {
+    .gg-tintro--center-phone .gg-tintro-txt { text-align: center; }
+    .gg-tintro--center-phone .gg-tintro-txt h2 { margin-inline: auto; }
+    .gg-tintro--center-phone .gg-tintro-txt .gg-btn { margin-inline: auto; display: flex; }
+}
+
+/* Chauffeur Driven page on phones: the intro photo is shorter (200px instead of 314px). */
+@media (max-width: 767px) {
+    .gg-tintro--short-phone .gg-tintro-img { min-height: 200px; height: 200px; }
+}
+
+/* About Us page on phones (<= 767px, measured from gogreecetours.com/about-us at 390px, 2026-12-23): the two copies of the
+   "What Sets Us Apart" card text switch, the promises and the apart cards are swipe slides with orange-pill dots. */
+.gg-ab-mm { display: none; }
+@media (max-width: 767px) {
+    .gg-ab-md { display: none; }
+    .gg-ab-mm { display: block; }
+
+    /* hero */
+    .gg-thero h1.gg-faq-h1.gg-faq-h1 { font-size: 28px; line-height: 28px; font-weight: 900; }
+    .gg-thero--about { padding-bottom: 27px; }
+    .gg-thero--about .gg-faq-sub { font-size: 18px; line-height: 21.6px; margin-top: 14px; }
+    .gg-thero--about .gg-thero-badge--gold { font-size: 16px; line-height: 19.2px; margin-top: 22px; padding: 10px 20px; }
+
+    /* promises: one centred slide at a time */
+    .gg-ts--about { padding: 20px 0 6px; }
+    .gg-ts--about .gg-ts-in { display: flex; width: 100%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .gg-ts--about .gg-ts-in::-webkit-scrollbar { display: none; }
+    .gg-ts--about .gg-ts-item { flex: 0 0 100%; flex-direction: column; align-items: center; gap: 0; min-height: 172px; padding: 16px 10px 0; text-align: center; scroll-snap-align: start; }
+    .gg-ts--about .gg-ts-item h4 { margin-top: 20px; }
+    .gg-ts--about .gg-ts-item p { margin-top: 5px; }
+
+    /* orange-pill dots (active = 40x4 orange pill, the rest small black dots) */
+    .gg-ts--about .gg-snap-dots, .gg-ab-apart .gg-snap-dots { margin-top: 6px; gap: 8px; align-items: center; height: 10px; }
+    .gg-ts--about .gg-snap-dots button, .gg-ab-apart .gg-snap-dots button { width: 8px; height: 8px; border-radius: 50%; background: #000; opacity: 1; }
+    .gg-ts--about .gg-snap-dots button.is-on, .gg-ab-apart .gg-snap-dots button.is-on { width: 40px; height: 4px; border-radius: 0; background: #ea9216; }
+
+    /* Our Story, Your Journey */
+    .gg-ab-story { min-height: 0; padding: 45px 15px 60px; }
+    .gg-ab-story-in { width: 100%; grid-template-columns: 1fr; gap: 30px; }
+    .gg-ab-story-img { height: 200px; }
+    .gg-ab-story-txt h2 { max-width: 270px; font-size: 32px; line-height: 38.4px; }
+    .gg-ab-story-txt p, .gg-ab-our-txt p { font-size: 18px; line-height: 21.6px; }
+    .gg-ab-story-txt p:last-child, .gg-ab-our-txt p:last-child { margin-bottom: 0; }
+
+    /* What Sets Us Apart: swipe slides, 350px tall */
+    .gg-ab-apart { padding: 0; }
+    .gg-ab-apart-in { display: flex; gap: 10px; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .gg-ab-apart-in::-webkit-scrollbar { display: none; }
+    .gg-ab-apart-img, .gg-ab-apart-card { flex: 0 0 100%; height: 350px; min-height: 350px; scroll-snap-align: start; border-left: 0; }
+    .gg-ab-apart-img { justify-content: center; padding: 0 22px; }
+    .gg-ab-apart-img::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, .42); }
+    .gg-ab-apart-img h2 { z-index: 2; max-width: none; font: 900 28px/28px var(--gg-sans); text-transform: uppercase; text-align: center; }
+    .gg-ab-apart-card { align-items: flex-start; padding: 74px 15px 0; }
+    .gg-ab-apart-card h3 { margin: 0 0 16px; font: 500 22px/26.4px var(--gg-sans); }
+    .gg-ab-apart-card p { font: 400 16px/24px var(--gg-sans); }
+    .gg-ab-apart-card button { width: 250px; margin-top: 45px; font-size: 20px; }
+
+    /* Our Story: photo first with the navy offset shadow */
+    .gg-ab-our { padding: 45px 0 60px; }
+    .gg-ab-our-in { width: 100%; grid-template-columns: 1fr; gap: 30px; }
+    .gg-ab-our-img { order: -1; height: 320px; margin: 0 35px; }
+    .gg-ab-our-txt { padding: 0 15px; }
+    .gg-ab-our-txt h2 { margin: 0 0 20px; font-size: 30px; line-height: 36px; }
+
+    /* "Why Choose" heading (shared with the home page; the source uses 28px on phones) */
+    .gg-why #why-title { font-size: 28px !important; line-height: 33.6px !important; }
+}
+
+/* Why Us page on phones (<= 767px, measured from gogreecetours.com/why-us at 390px, 2026-12-23): text first and photo under it,
+   the five numerals stacked with their names under them, steps with an offset-shadow photo. */
+@media (max-width: 767px) {
+    .gg-thero--why { padding-bottom: 0; }
+    .gg-thero h1.gg-faq-h1.gg-faq-h1.gg-faq-h1 { font-weight: 700; }
+    .gg-thero--why .gg-thero-in { padding: 30px 0 59px; }
+    .gg-thero--why h1.gg-faq-h1.gg-faq-h1 { line-height: 28px; }
+    .gg-thero--why .gg-faq-sub { margin-top: 10px; }
+    .gg-thero--why .gg-thero-badge--gold { margin: 15px 0 0; }
+
+    .gg-wu-diff { padding: 45px 0 39px; }
+    .gg-wu-diff-in { width: calc(100% - 20px); gap: 35px; }
+    .gg-wu-row, .gg-wu-row--rev { gap: 20px; }
+    .gg-wu-txt h2 { max-width: none; font: 700 25px/30px var(--gg-sans); }
+    .gg-wu-txt p { max-width: none; margin-top: 20px; font: 400 18px/21.6px var(--gg-sans); }
+    .gg-wu-img { height: 410px; }
+
+    .gg-wu-band { height: auto; padding: 45px 15px; text-align: left; }
+    .gg-wu-band h2 { text-align: center; text-transform: uppercase; }
+    .gg-wu-icons { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 20px; margin: 20px 0 0; padding: 0; }
+    .gg-wu-icon { display: block; width: auto; }
+    .gg-wu-icon picture, .gg-wu-icon img { width: 180px; height: 124px; margin-bottom: 14px; }
+    .gg-wu-icon h3 { font: 400 20px/24px var(--gg-sans); }
+
+    .gg-wu-step { display: block; height: auto; padding: 45px 15px; }
+    .gg-wu-step-in, .gg-wu-step.is-alt .gg-wu-step-in { width: 100%; grid-template-columns: 1fr; gap: 0; }
+    .gg-wu-step-n { font: 300 30px/36px var(--gg-sans); }
+    .gg-wu-step-txt h2 { margin: 5px 0 0; font: 700 25px/30px var(--gg-sans); }
+    .gg-wu-step-txt p:last-child { margin-top: 20px; font: 400 18px/21.6px var(--gg-sans); }
+    .gg-wu-step-img { width: 340px; max-width: 100%; height: 190px; margin-top: 65px; overflow: visible; box-shadow: 15px -15px 0 0 #c7ddec; }
+    .gg-wu-step-img img { object-fit: cover; }
+    .gg-wu-step.is-alt .gg-wu-step-img { margin: 64px 0 0 20px; box-shadow: -15px 15px 0 0 #3d7196; }
+}
+
+/* Why Us page on phones: "Your Journey, Made Seamless" as a compact list: small orange numeral on the left, step name on the right,
+   thin dividers, an orange rule under the heading (own design: the source stacks five 180px numerals). */
+@media (max-width: 767px) {
+    .gg-wu-band { padding: 40px 24px 28px; }
+    .gg-wu-band h2 { font-size: 28px; line-height: 34px; }
+    .gg-wu-band h2::after { content: ""; display: block; width: 56px; height: 3px; margin: 16px auto 0; border-radius: 2px; background: #ea9216; }
+    .gg-wu-icons { gap: 0; margin-top: 18px; align-items: stretch; }
+    .gg-wu-icon { display: flex; align-items: center; gap: 20px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+    .gg-wu-icon:first-child { border-top: 0; }
+    .gg-wu-icon picture, .gg-wu-icon img { flex: none; width: 64px; height: 44px; margin: 0; object-fit: contain; }
+    .gg-wu-icon h3 { font: 500 21px/27px var(--gg-sans); letter-spacing: .01em; }
+}
+
+/* Terms and Privacy pages (copied from gogreecetours.com/terms-and-conditions, measured 2026-12-23): photo hero 500px with a dark overlay,
+   title 75px + "Last Updated" line, then the text 1290px wide (p 18/25.2, h3 28/33.6 bold navy, lists 19/28.5). */
+.gg-lg-hero { position: relative; height: 500px; overflow: hidden; background: #1c2532; text-align: center; }
+.gg-lg-hero picture, .gg-lg-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gg-lg-hero::after { content: ""; position: absolute; inset: 0; background: rgba(28, 37, 50, .5); }
+.gg-lg-hero-in { position: relative; z-index: 1; padding: 223px 20px 0; }
+.gg-lg-hero h1 { margin: 0; font: 600 75px/97.5px var(--gg-sans); color: #fff; text-wrap: balance; text-transform: capitalize; }
+.gg-lg-hero p { margin: 5px 0 0; font: 500 24px/27px var(--gg-sans); color: #fff; }
+.gg-lg-body { padding: 90px 0; }
+.gg-lg-body-in, .gg-lg-version { width: min(100% - 150px, 1290px); margin-inline: auto; }
+.gg-lg-body-in > p:first-child { font-size: 18px; line-height: 25.2px; }
+.gg-lg-body-in p { margin: 0 0 14.4px; font: 400 19px/28.5px var(--gg-sans); color: #313842; }
+.gg-lg-body-in h2, .gg-lg-body-in h3 { margin: 20px 0 19px; font: 700 28px/33.6px var(--gg-sans); color: #183448; }
+.gg-lg-body-in > h2:first-child, .gg-lg-body-in > h3:first-child { margin-top: 0; }
+.gg-lg-body-in ul, .gg-lg-body-in ol { margin: 0 0 20px; padding-left: 40px; font: 400 19px/28.5px var(--gg-sans); color: #313842; }
+.gg-lg-body-in ul { list-style: disc; } .gg-lg-body-in ol { list-style: decimal; }
+.gg-lg-body-in a { color: var(--gg-blue); text-decoration: underline; }
+.gg-lg-version { margin-top: 30px; font: 400 14px/20px var(--gg-sans); color: #6b7480; }
+@media (max-width: 767px) {
+    .gg-lg-hero-in { padding-top: 142px; }
+    .gg-lg-hero h1 { font-size: 55px; line-height: 71.5px; }
+    .gg-lg-body { padding: 40px 0; }
+    .gg-lg-body-in, .gg-lg-version { width: calc(100% - 20px); }
+    .gg-lg-body-in > p:first-child { font-size: 16px; line-height: 22.4px; }
+    .gg-lg-body-in h2, .gg-lg-body-in h3 { font-size: 25px; line-height: 30px; }
+    .gg-lg-body-in ul, .gg-lg-body-in ol, .gg-lg-body-in p { font-size: 18px; line-height: 27px; }
+}

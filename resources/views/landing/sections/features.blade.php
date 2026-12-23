@@ -7,8 +7,8 @@
         '<path d="M3 7h4l1.5-2.5h7L17 7h4v12H3z"/><circle cx="12" cy="13" r="4"/><circle cx="12" cy="13" r="1.6"/><path d="M5 10h1.5"/>',
     ];
 @endphp
-<section class="gg-ts" aria-label="Why travel with us">
-    <div class="gg-ts-in">
+<section class="gg-ts{{ ($about ?? false) ? ' gg-ts--about' : '' }}{{ in_array($page->key ?? null, ['tour-self-drive', 'tour-chauffeur-driven', 'tour-coach-tours'], true) ? ' gg-ts--no-phone' : '' }}" aria-label="Why travel with us">
+    <div class="gg-ts-in" @if($about ?? false) data-gg-snap @endif>
         @foreach($s['items'] ?? [] as $k => [, $title, $text])
             <div class="gg-ts-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$k % 4] !!}</svg>

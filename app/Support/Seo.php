@@ -97,9 +97,11 @@ class Seo
     public static function fontPreloads(): array
     {
         $urls = [];
-        foreach (['inter/files/inter-latin-wght-normal.woff2'] as $f) {
+        // Inter (text) and the two Fraunces weights the headings use: asked for in the <head>, they usually arrive before the first
+        // layout, so the page is not laid out a second time when a font swaps in.
+        foreach (['@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', '@fontsource/fraunces/files/fraunces-latin-500-normal.woff2', '@fontsource/fraunces/files/fraunces-latin-600-normal.woff2'] as $f) {
             try {
-                $urls[] = Vite::asset("node_modules/@fontsource-variable/{$f}");
+                $urls[] = Vite::asset("node_modules/{$f}");
             } catch (\Throwable) {
             }
         }

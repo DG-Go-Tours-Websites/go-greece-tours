@@ -426,7 +426,25 @@ document.addEventListener('mouseup', (e) => {
     try { el.showPicker(); } catch { /* older browser: its own date control still works */ }
 });
 
+/* Alpine starts in small pieces. One Alpine.start() over the whole page was a single ~175 ms task on a mid-range phone (the menus alone
+   hold over a hundred directives). The hero, the header bar and the quiz start straight away; the mega menu panels, the phone menu, every
+   later section, the footer and the pop-up each start in their own task right after, so the page never blocks for long. */
+const lazyRoots = [...document.querySelectorAll(
+    '.gg-mega, #mobile-menu, #enquiry-modal, .gg-page > section:not(:first-child), .gg-page > div:not(:first-child):not(.gg-ticker), footer, nav.gg-mcta'
+)].filter((el, i, all) => !all.some((o) => o !== el && o.contains(el)));
+lazyRoots.forEach((el) => el.setAttribute('x-ignore', ''));
 Alpine.start();
+(async () => {
+    const pause = () => (window.scheduler?.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
+    for (const el of lazyRoots) {
+        await pause();
+        if (!el.isConnected) continue;
+        el.removeAttribute('x-ignore');
+        el._x_ignore = undefined;
+        Alpine.initTree(el);
+    }
+    document.documentElement.dataset.alpineReady = '1';
+})();
 
 /*
 | Footer tone: the footer is white by default; when the section right above it is

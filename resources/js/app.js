@@ -122,8 +122,13 @@ Alpine.data('enquiryForm', (opts = {}) => ({
         const country = () => (sel.options[sel.selectedIndex]?.text || '').replace(/^\+\d+\s*/, '').replace(/\s*\(.*$/, '');
         // The national digits in the box: the dial code (typed or kept) is not counted.
         const national = (value) => {
+            const d = dial(), dd = d.replace(/\D/g, '');
+            // The box always holds the dial code text ("+1") somewhere: take it out wherever it is, so a digit typed or pasted
+            // BEFORE it (caret at the start of the box) is not mixed up with the code's own digits.
+            // (A pasted "+1 (202) ..." after the box's own "+1" holds it twice: every copy is taken out.)
+            if (d && value.includes(d)) return value.split(d).join('').replace(/\D/g, '');
+            // A pasted "+1 ..." with odd spacing ("+ 1 ..."): the leading code is still not part of the number.
             let digits = value.replace(/\D/g, '');
-            const dd = dial().replace(/\D/g, '');
             if (value.trim().startsWith('+') && dd && digits.startsWith(dd)) digits = digits.slice(dd.length);
             return digits;
         };

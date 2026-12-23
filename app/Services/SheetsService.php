@@ -33,6 +33,20 @@ class SheetsService
         };
     }
 
+    /** Tabs for enquiries made about a package, by the package's tour type. */
+    public const PACKAGE_TABS = ['self-drive' => 'Self Drive', 'chauffeur-driven' => 'Chauffeur Driven', 'coach-tours' => 'Coach Tours'];
+
+    /**
+     * The tab for a saved enquiry: an enquiry about a package goes to its tour type's tab (Self Drive, Chauffeur Driven, Coach Tours),
+     * whichever form it came from; everything else goes to its form's tab (tabFor).
+     */
+    public static function tabForEnquiry(Enquiry $e): string
+    {
+        $slug = $e->package_id ? $e->package?->tourType?->slug : null;
+
+        return self::PACKAGE_TABS[$slug] ?? self::tabFor($e->form_name);
+    }
+
     public function url(): ?string
     {
         $enc = Setting::get('sheets_webhook_url_enc');
@@ -75,6 +89,14 @@ class SheetsService
             $touch['gclid'] ?? '', $e->page_url, $e->consent_given ? 'Yes' : 'No', $e->terms_version,
         ];
         $fields = array_combine(self::HEADERS, $values);
+
+        // On the package tabs the package name comes right after the form, so it is the first thing you see next to who asked.
+        if (in_array(self::tabForEnquiry($e), self::PACKAGE_TABS, true)) {
+            $package = $fields['Package'];
+            unset($fields['Package']);
+            $at = array_search('Form', array_keys($fields), true) + 1;
+            $fields = array_slice($fields, 0, $at, true) + ['Package' => $package] + array_slice($fields, $at, null, true);
+        }
 
         // One column per quiz question ("travel_style" -> "Travel style"). Answers for Time of year / Group size /
         // Nights fill those existing columns; any other question gets its own column, added by the script.
